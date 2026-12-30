@@ -19,7 +19,7 @@ export type LiveCoach = {
   rating: number;
   reviews: number;
   verified: boolean;
-  experiences: { company: string; domain?: string; date?: string }[];
+  experiences: { company: string; domain?: string; role?: string; date?: string }[];
   filieres: FiliereId[];
 };
 
@@ -70,12 +70,14 @@ async function blurredPhoto(url: string): Promise<string | null> {
   try {
     const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(8000) });
     if (!res.ok) return null;
-    const out = await sharp(Buffer.from(await res.arrayBuffer()))
+    // Réduire à 32 px détruit les détails ; ré-agrandir évite un rendu en damier en grand format.
+    const small = await sharp(Buffer.from(await res.arrayBuffer()))
       .rotate()
       .resize(32, 32, { fit: "cover" })
-      .blur(1.5)
-      .webp({ quality: 70 })
+      .blur(2.4)
+      .png()
       .toBuffer();
+    const out = await sharp(small).resize(240, 240, { kernel: "cubic" }).blur(5).webp({ quality: 60 }).toBuffer();
     return `data:image/webp;base64,${out.toString("base64")}`;
   } catch {
     return null;
@@ -137,7 +139,7 @@ async function loadCoaches(): Promise<LiveCoach[]> {
         rating: r.rating ?? 0,
         reviews: r.reviews ?? 0,
         verified: !!r.identity_verified,
-        experiences: xp.map((x) => ({ company: x.company, domain: DOMAINS[x.company.trim().toLowerCase()], date: x.date ?? undefined })),
+        experiences: xp.map((x) => ({ company: x.company, domain: DOMAINS[x.company.trim().toLowerCase()], role: x.role ?? undefined, date: x.date ?? undefined })),
         filieres: FILIERE_RULES.filter(([, re]) => re.test(haystack)).map(([id]) => id),
       };
     }),
@@ -145,13 +147,49 @@ async function loadCoaches(): Promise<LiveCoach[]> {
   return result.filter((c) => c !== null);
 }
 
-const cachedCoaches = unstable_cache(loadCoaches, ["live-coaches-v2"], { revalidate: 600 });
+const cachedCoaches = unstable_cache(loadCoaches, ["live-coaches-v4"], { revalidate: 600 });
 
-export async function getLiveCoaches(filiere: FiliereId): Promise<LiveCoach[]> {
+/* Mentors visibles sur le site : ceux qui ont au moins une filière. */
+async function listedCoaches(): Promise<LiveCoach[]> {
   try {
-    return (await cachedCoaches()).filter((c) => c.filieres.includes(filiere));
+    return (await cachedCoaches()).filter((c) => c.filieres.length > 0);
   } catch (e) {
     console.error("Catalogue des mentors indisponible :", e);
     return [];
   }
+}
+
+export async function getLiveCoaches(filiere: FiliereId): Promise<LiveCoach[]> {
+  return (await listedCoaches()).filter((c) => c.filieres.includes(filiere));
+}
+
+/** Mentors et chiffres montrés sur l'accueil, « À propos » et « Devenir mentor ». */
+export type Showcase = {
+  count: number;
+  minPrice: number;
+  maxPrice: number;
+  /** Mentor le plus avancé : avis d'abord, puis identité vérifiée. */
+  featured: LiveCoach | null;
+  /** Un autre mentor, pour ne pas montrer deux fois le même sur une page. */
+  second: LiveCoach | null;
+  photos: string[];
+};
+
+export async function getShowcase(): Promise<Showcase> {
+  const list = await listedCoaches();
+  const ranked = [...list].sort(
+    (a, b) => b.reviews - a.reviews || Number(b.verified) - Number(a.verified) || a.id.localeCompare(b.id),
+  );
+  // La fiche mise en avant sert aussi de citation : il lui faut une vraie présentation.
+  const featured = ranked.find((c) => c.bio.length >= 30) ?? null;
+  const prices = list.map((c) => c.price);
+  return {
+    count: list.length,
+    // Base injoignable : dernière fourchette connue (décembre 2026).
+    minPrice: prices.length ? Math.min(...prices) : 55,
+    maxPrice: prices.length ? Math.max(...prices) : 65,
+    featured,
+    second: ranked.find((c) => c !== featured) ?? null,
+    photos: ranked.slice(0, 6).map((c) => c.photo),
+  };
 }

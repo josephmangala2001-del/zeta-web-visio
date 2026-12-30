@@ -276,7 +276,7 @@
   background: var(--chip);
 }
 
-/* The file is already a blurred 32px thumbnail; this only smooths the upscaling. */
+/* The file is already blurred on the server; this only softens it a bit more. */
 .photo img,
 .modalAvatar img {
   width: 100%;

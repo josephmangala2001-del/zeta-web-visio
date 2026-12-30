@@ -1,4 +1,5 @@
 import { isLang } from "../i18n";
+import { getShowcase } from "../mentors/liveCoaches";
 import BecomeMentorPage from "./BecomeMentorPage";
 
 export const metadata = {
@@ -8,5 +9,5 @@ export const metadata = {
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ lang?: string }> }) {
   const { lang } = await searchParams;
-  return <BecomeMentorPage initialLang={isLang(lang) ? lang : "fr"} />;
+  return <BecomeMentorPage showcase={await getShowcase()} initialLang={isLang(lang) ? lang : "fr"} />;
 }

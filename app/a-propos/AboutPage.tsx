@@ -6,13 +6,8 @@ import SiteShell from "../../components/site/SiteShell";
 import { useSiteLang } from "../useSiteLang";
 import { pagesCopy } from "../locales";
 import { formatPrice, langQuery, type Lang } from "../i18n";
-import { coaches, filiereOrder } from "../mentors/coaches";
-
-/* Figures shown on the page, from the real mentor data. */
-const mentorCount = coaches.length;
-const minPrice = Math.min(...coaches.map((c) => c.price));
-const maxPrice = Math.max(...coaches.map((c) => c.price));
-const faces = coaches.slice(0, 6);
+import { filiereOrder } from "../mentors/coaches";
+import type { Showcase } from "../mentors/liveCoaches";
 
 function ZArrow({ className }: { className?: string }) {
   return (
@@ -23,7 +18,8 @@ function ZArrow({ className }: { className?: string }) {
   );
 }
 
-export default function AboutPage({ initialLang }: { initialLang: Lang }) {
+export default function AboutPage({ showcase, initialLang }: { showcase: Showcase; initialLang: Lang }) {
+  const { count, minPrice, maxPrice, photos } = showcase;
   const [lang, setLang] = useSiteLang(initialLang);
   const c = pagesCopy[lang].about;
   const q = langQuery(lang);
@@ -35,19 +31,21 @@ export default function AboutPage({ initialLang }: { initialLang: Lang }) {
         <h1 className={styles.h1}>{c.title}</h1>
         <p className={styles.lead}>{c.lead}</p>
         <ul className={styles.faces} aria-hidden="true">
-          {faces.map((f) => (
-            <li key={f.n}>
-              <img src={f.photo} alt="" />
+          {photos.map((photo) => (
+            <li key={photo}>
+              <img src={photo} alt="" />
             </li>
           ))}
         </ul>
       </section>
 
       <section className={styles.stats}>
-        <div>
-          <strong>{mentorCount}</strong>
-          <span>{c.stats.mentors}</span>
-        </div>
+        {count > 0 && (
+          <div>
+            <strong>{count}</strong>
+            <span>{c.stats.mentors}</span>
+          </div>
+        )}
         <div>
           <strong>{filiereOrder.length}</strong>
           <span>{c.stats.tracks}</span>

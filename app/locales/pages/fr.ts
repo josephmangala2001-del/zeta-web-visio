@@ -10,7 +10,7 @@ const copy: PagesCopy = {
       "Les entretiens en banque d'affaires, en conseil ou en tech ont leurs codes. Ils s'apprennent rarement dans un manuel : ils se transmettent par ceux qui sont passés de l'autre côté de la table.",
       "Zeeta rend ce savoir accessible. Chaque candidat peut choisir un mentor de sa filière, s'entraîner dans les conditions du vrai entretien et repartir avec un retour précis sur ce qu'il doit travailler.",
     ],
-    stats: { mentors: "mentors vérifiés", tracks: "filières", rate: "tarif horaire des mentors" },
+    stats: { mentors: "mentors", tracks: "filières", rate: "tarif horaire des mentors" },
     valuesTitle: "Ce qui nous guide",
     values: [
       { title: "Des mentors qui recrutent", desc: "Chaque mentor est vérifié et travaille, ou a travaillé, dans la filière qu'il enseigne." },

@@ -10,7 +10,7 @@ const copy: PagesCopy = {
       "Investment banking, consulting and tech interviews have their own codes. They're rarely learned from a book: they're passed on by people who have sat on the other side of the table.",
       "Zeeta makes that knowledge accessible. Every candidate can pick a mentor from their field, practise in real interview conditions and leave with precise feedback on what to work on.",
     ],
-    stats: { mentors: "verified mentors", tracks: "tracks", rate: "mentor hourly rate" },
+    stats: { mentors: "mentors", tracks: "tracks", rate: "mentor hourly rate" },
     valuesTitle: "What guides us",
     values: [
       { title: "Mentors who hire", desc: "Every mentor is verified and works, or has worked, in the field they teach." },

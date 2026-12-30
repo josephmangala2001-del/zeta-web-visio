@@ -55,7 +55,6 @@ export const site: Translation = {
       { title: "Reserva una franja", desc: "La disponibilidad está siempre actualizada. El enlace a la sala de vídeo llega por e-mail." },
       { title: "Haz la entrevista, lee el informe", desc: "Tras la sesión, tu mentor redacta un informe punto por punto y un plan de acción." },
     ],
-    mentorTags: ["Valoración", "LBO", "Fit"],
     booking: {
       dateTitle: "Elegir una fecha",
       slotTitle: "Elegir una franja",

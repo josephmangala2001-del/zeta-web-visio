@@ -43,7 +43,6 @@ export type Translation = {
   steps: {
     title: string;
     items: { title: string; desc: string }[];
-    mentorTags: string[];
     booking: { dateTitle: string; slotTitle: string; periods: [string, string, string, string] };
     reportTitle: string;
     report: { label: string; verdict: string; good: boolean }[];
@@ -172,7 +171,6 @@ export const translations: Record<Lang, Translation> = {
         { title: "Réservez un créneau", desc: "Les disponibilités sont à jour. Le lien de la salle visio arrive par e-mail." },
         { title: "Passez l'entretien, lisez le retour", desc: "Après la séance, votre mentor rédige un retour point par point et un plan d'action." },
       ],
-      mentorTags: ["Valorisation", "LBO", "Fit"],
       booking: {
         dateTitle: "Choisir une date",
         slotTitle: "Choisir un créneau",
@@ -326,7 +324,6 @@ export const translations: Record<Lang, Translation> = {
         { title: "Book a slot", desc: "Availability is always up to date. The video room link arrives by email." },
         { title: "Do the interview, read the report", desc: "After the session, your mentor writes point-by-point feedback and an action plan." },
       ],
-      mentorTags: ["Valuation", "LBO", "Fit"],
       booking: {
         dateTitle: "Choose a date",
         slotTitle: "Choose a slot",

@@ -10,7 +10,7 @@ const copy: PagesCopy = {
       "As entrevistas em banca de investimento, consultoria ou tecnologia têm os seus códigos. Raramente se aprendem num livro: são transmitidos por quem já esteve do outro lado da mesa.",
       "A Zeeta torna esse conhecimento acessível. Cada candidato pode escolher um mentor da sua área, treinar em condições reais e sair com um feedback preciso sobre o que deve trabalhar.",
     ],
-    stats: { mentors: "mentores verificados", tracks: "áreas", rate: "tarifa por hora dos mentores" },
+    stats: { mentors: "mentores", tracks: "áreas", rate: "tarifa por hora dos mentores" },
     valuesTitle: "O que nos guia",
     values: [
       { title: "Mentores que recrutam", desc: "Cada mentor é verificado e trabalha, ou trabalhou, na área que ensina." },
