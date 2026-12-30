@@ -55,6 +55,7 @@ export const site: Translation = {
       { title: "预约时间", desc: "空闲时间实时更新。视频会议室链接将通过电子邮件发送。" },
       { title: "完成面试，阅读反馈", desc: "面试结束后，导师会逐点撰写反馈和行动计划。" },
     ],
+    mentorTags: ["估值", "LBO", "匹配度"],
     booking: {
       dateTitle: "选择日期",
       slotTitle: "选择时段",

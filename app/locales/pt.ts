@@ -55,6 +55,7 @@ export const site: Translation = {
       { title: "Reserve um horário", desc: "As disponibilidades estão sempre atualizadas. O link da sala de vídeo chega por e-mail." },
       { title: "Faça a entrevista, leia o relatório", desc: "Após a sessão, o seu mentor escreve um feedback ponto por ponto e um plano de ação." },
     ],
+    mentorTags: ["Avaliação", "LBO", "Fit"],
     booking: {
       dateTitle: "Escolher uma data",
       slotTitle: "Escolher um horário",
