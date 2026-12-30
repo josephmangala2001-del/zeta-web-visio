@@ -21,6 +21,7 @@ export const mentors: MentorsCopy = {
   favorite: "Add to favorites",
   verified: "Verified profile",
   empty: "No mentor matches these filters.",
+  emptyTrack: "No mentors in this track yet.",
   reset: "Reset filters",
   modalBook: (name) => `Book with ${name}`,
   modalMessage: (name) => `Message ${name}`,

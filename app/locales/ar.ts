@@ -155,6 +155,7 @@ export const mentors: MentorsCopy = {
   favorite: "أضف إلى المفضلة",
   verified: "ملف موثّق",
   empty: "لا يوجد مرشد يطابق هذه الفلاتر.",
+  emptyTrack: "لا يوجد مرشدون في هذا المجال حاليًا.",
   reset: "إعادة ضبط الفلاتر",
   modalBook: (name) => `احجز مع ${name}`,
   modalMessage: (name) => `راسل ${name}`,

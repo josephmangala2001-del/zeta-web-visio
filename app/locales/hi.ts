@@ -155,6 +155,7 @@ export const mentors: MentorsCopy = {
   favorite: "पसंदीदा में जोड़ें",
   verified: "सत्यापित प्रोफ़ाइल",
   empty: "इन फ़िल्टरों से कोई मेंटर मेल नहीं खाता।",
+  emptyTrack: "इस क्षेत्र में अभी कोई मेंटर नहीं है।",
   reset: "फ़िल्टर रीसेट करें",
   modalBook: (name) => `${name} के साथ बुक करें`,
   modalMessage: (name) => `${name} को संदेश भेजें`,

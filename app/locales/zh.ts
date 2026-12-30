@@ -155,6 +155,7 @@ export const mentors: MentorsCopy = {
   favorite: "加入收藏",
   verified: "已认证资料",
   empty: "没有符合筛选条件的导师。",
+  emptyTrack: "该方向暂无导师。",
   reset: "重置筛选",
   modalBook: (name) => `预约 ${name}`,
   modalMessage: (name) => `给 ${name} 发消息`,

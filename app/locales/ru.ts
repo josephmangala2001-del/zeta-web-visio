@@ -164,6 +164,7 @@ export const mentors: MentorsCopy = {
   favorite: "Добавить в избранное",
   verified: "Проверенный профиль",
   empty: "Нет менторов, подходящих под эти фильтры.",
+  emptyTrack: "В этом направлении пока нет менторов.",
   reset: "Сбросить фильтры",
   modalBook: (name) => `Забронировать с ${name}`,
   modalMessage: (name) => `Написать: ${name}`,

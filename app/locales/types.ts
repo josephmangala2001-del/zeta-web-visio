@@ -23,6 +23,7 @@ export type MentorsCopy = {
   favorite: string;
   verified: string;
   empty: string;
+  emptyTrack: string;
   reset: string;
   modalBook: (name: string) => string;
   modalMessage: (name: string) => string;

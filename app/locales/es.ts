@@ -155,6 +155,7 @@ export const mentors: MentorsCopy = {
   favorite: "Añadir a favoritos",
   verified: "Perfil verificado",
   empty: "Ningún mentor coincide con estos filtros.",
+  emptyTrack: "Todavía no hay mentores en esta especialidad.",
   reset: "Restablecer filtros",
   modalBook: (name) => `Reservar con ${name}`,
   modalMessage: (name) => `Escribir a ${name}`,

@@ -6,10 +6,11 @@ import styles from "./mentors.module.css";
 import SiteNav from "../../components/site/SiteNav";
 import SiteFooter from "../../components/site/SiteFooter";
 import { translations } from "../translations";
-import { formatPrice, langQuery as toLangQuery, localeOf, type Lang } from "../i18n";
+import { formatPrice, langQuery as toLangQuery, type Lang } from "../i18n";
 import { mentorsCopy } from "../locales";
 import { useSiteLang } from "../useSiteLang";
-import { coaches, coachSlots, filiereOrder, type Coach, type Experience, type FiliereId } from "./coaches";
+import { filiereOrder, type FiliereId } from "./coaches";
+import type { LiveCoach } from "./liveCoaches";
 
 type Sort = "relevance" | "priceAsc" | "priceDesc" | "rating";
 type PriceRange = "all" | "low" | "mid" | "high";
@@ -38,7 +39,7 @@ function VerifiedBadge({ label }: { label: string }) {
 /* Same muted palette and monogram rule as the app's CompanyLogo. */
 const MONOGRAM_COLORS = ["#B45309", "#B91C1C", "#7C3AED", "#1D4ED8", "#0F766E", "#4D7C0F", "#A21CAF", "#0E7490"];
 
-function CompanyLogo({ xp }: { xp: Experience }) {
+function CompanyLogo({ xp }: { xp: LiveCoach["experiences"][number] }) {
   if (xp.domain) {
     return (
       <span className={styles.logo}>
@@ -57,31 +58,22 @@ function CompanyLogo({ xp }: { xp: Experience }) {
   );
 }
 
-type Pending = { coach: Coach; kind: "book" | "message"; slot?: string } | { coach?: undefined; kind: "download"; slot?: undefined } | null;
+type Pending = { coach: LiveCoach; kind: "book" | "message" } | { coach?: undefined; kind: "download" } | null;
 
 function CoachCard({
   coach,
   lang,
-  now,
   favorite,
   onFavorite,
   onAction,
 }: {
-  coach: Coach;
+  coach: LiveCoach;
   lang: Lang;
-  now: Date | null;
   favorite: boolean;
   onFavorite: () => void;
-  onAction: (kind: "book" | "message", slot?: string) => void;
+  onAction: (kind: "book" | "message") => void;
 }) {
   const u = mentorsCopy[lang];
-  const [open, setOpen] = useState(false);
-  const [day, setDay] = useState(0);
-  const slots = useMemo(() => (now ? coachSlots(coach.n, now) : []), [coach.n, now]);
-  const locale = localeOf(lang);
-  const dayLabel = (d: Date) => d.toLocaleDateString(locale, { weekday: "short" }).replace(".", "");
-  const longDay = (d: Date) => d.toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "short" });
-  const nextSlot = slots[0] ? `${longDay(slots[0].date)} · ${slots[0].times[0]}` : null;
 
   return (
     <article className={styles.card}>
@@ -92,7 +84,7 @@ function CoachCard({
       <div className={styles.main}>
         <h2 className={styles.name}>
           {coach.name}
-          <VerifiedBadge label={u.verified} />
+          {coach.verified && <VerifiedBadge label={u.verified} />}
         </h2>
         <p className={styles.role}>{coach.title}</p>
         <ul className={styles.tags}>
@@ -100,14 +92,14 @@ function CoachCard({
             <li key={s}>{s}</li>
           ))}
         </ul>
-        <p className={styles.bio}>{coach.bio}</p>
+        {coach.bio && <p className={styles.bio}>{coach.bio}</p>}
         <ul className={styles.xp}>
           {coach.experiences.map((x) => (
             <li key={x.company}>
               <CompanyLogo xp={x} />
               <span className={styles.xpCompany}>{x.company}</span>
               <span className={styles.xpDate}>
-                {x.start} – {x.end}
+                {x.date}
               </span>
             </li>
           ))}
@@ -132,15 +124,17 @@ function CoachCard({
         </p>
         <p className={styles.session}>{u.session}</p>
         <dl className={styles.stats}>
-          <div>
-            <dt>
-              {coach.rating.toFixed(1)}
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" />
-              </svg>
-            </dt>
-            <dd>{u.reviews(coach.reviews)}</dd>
-          </div>
+          {coach.reviews > 0 && (
+            <div>
+              <dt>
+                {coach.rating.toFixed(1)}
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" />
+                </svg>
+              </dt>
+              <dd>{u.reviews(coach.reviews)}</dd>
+            </div>
+          )}
           <div>
             <dt>
               <svg className={styles.pin} viewBox="0 0 24 24" aria-hidden="true">
@@ -158,89 +152,23 @@ function CoachCard({
           {u.message}
         </button>
       </aside>
-
-      <div className={styles.dispo}>
-        <button
-          type="button"
-          className={styles.dispoToggle}
-          aria-expanded={open}
-          aria-controls={`dispo-${coach.n}`}
-          onClick={() => setOpen((o) => !o)}
-        >
-          <svg className={styles.calendar} viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
-            <path d="M3.5 10h17M8 3v4M16 3v4" />
-          </svg>
-          <span className={styles.dispoLabel}>{u.availability}</span>
-          {nextSlot && (
-            <span className={styles.dispoNext}>
-              {u.next} : {nextSlot}
-            </span>
-          )}
-          <svg className={`${styles.chevron} ${open ? styles.chevronOpen : ""}`} viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 9l6 6 6-6" />
-          </svg>
-        </button>
-
-        {open && slots.length > 0 && (
-          <div id={`dispo-${coach.n}`} className={styles.dispoBody}>
-            <ul className={styles.days}>
-              {slots.slice(0, 7).map((s, i) => (
-                <li key={s.date.toISOString()}>
-                  <button
-                    type="button"
-                    className={`${styles.day} ${day === i ? styles.dayActive : ""}`}
-                    aria-pressed={day === i}
-                    onClick={() => setDay(i)}
-                  >
-                    <span>{dayLabel(s.date)}</span>
-                    <strong>{s.date.getDate()}</strong>
-                  </button>
-                </li>
-              ))}
-            </ul>
-            <p className={styles.pickTime}>{u.pickTime}</p>
-            <ul className={styles.times}>
-              {slots[day]?.times.map((time) => (
-                <li key={time}>
-                  <button
-                    type="button"
-                    className={styles.time}
-                    onClick={() => onAction("book", `${longDay(slots[day].date)} · ${time}`)}
-                  >
-                    {time}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
     </article>
   );
 }
 
-export default function MentorsPage({ filiere, initialLang }: { filiere: FiliereId; initialLang: Lang }) {
+export default function MentorsPage({ filiere, coaches, initialLang }: { filiere: FiliereId; coaches: LiveCoach[]; initialLang: Lang }) {
   const [lang, setLang] = useSiteLang(initialLang);
   const [query, setQuery] = useState("");
   const [price, setPrice] = useState<PriceRange>("all");
   const [country, setCountry] = useState("all");
   const [sort, setSort] = useState<Sort>("relevance");
-  const [tomorrowOnly, setTomorrowOnly] = useState(false);
-  const [favorites, setFavorites] = useState<Set<number>>(new Set());
+  const [favorites, setFavorites] = useState<Set<string>>(new Set());
   const [pending, setPending] = useState<Pending>(null);
-  // Slots depend on today's date: computed on the client only, so server and client markup match.
-  const [now, setNow] = useState<Date | null>(null);
 
   const u = mentorsCopy[lang];
   const t = translations[lang];
   const item = t.catalog.items.find((i) => i.id === filiere)!;
   const langQuery = toLangQuery(lang);
-
-  useEffect(() => {
-    const frame = window.requestAnimationFrame(() => setNow(new Date()));
-    return () => window.cancelAnimationFrame(frame);
-  }, []);
 
   useEffect(() => {
     if (!pending) return;
@@ -249,13 +177,11 @@ export default function MentorsPage({ filiere, initialLang }: { filiere: Filiere
     return () => document.removeEventListener("keydown", onKey);
   }, [pending]);
 
-  const inFiliere = useMemo(() => coaches.filter((c) => c.filieres.includes(filiere)), [filiere]);
-  const countries = useMemo(() => [...new Set(inFiliere.map((c) => c.country))].sort(), [inFiliere]);
+  const countries = useMemo(() => [...new Set(coaches.map((c) => c.country).filter(Boolean))].sort(), [coaches]);
 
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const tomorrow = now ? new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getDate() : null;
-    const filtered = inFiliere.filter((c) => {
+    const filtered = coaches.filter((c) => {
       if (q) {
         const haystack = [c.name, c.title, c.city, ...c.specialties, ...c.experiences.map((x) => x.company)].join(" ").toLowerCase();
         if (!haystack.includes(q)) return false;
@@ -264,26 +190,24 @@ export default function MentorsPage({ filiere, initialLang }: { filiere: Filiere
       if (price === "mid" && (c.price < 60 || c.price > 80)) return false;
       if (price === "high" && c.price <= 80) return false;
       if (country !== "all" && c.country !== country) return false;
-      if (tomorrowOnly && tomorrow !== null && (c.n + tomorrow) % 4 === 0) return false;
       return true;
     });
-    const sorters: Record<Sort, (a: Coach, b: Coach) => number> = {
+    const sorters: Record<Sort, (a: LiveCoach, b: LiveCoach) => number> = {
       relevance: (a, b) => b.rating * Math.log(b.reviews + 1) - a.rating * Math.log(a.reviews + 1),
       priceAsc: (a, b) => a.price - b.price,
       priceDesc: (a, b) => b.price - a.price,
       rating: (a, b) => b.rating - a.rating || b.reviews - a.reviews,
     };
     return [...filtered].sort(sorters[sort]);
-  }, [inFiliere, query, price, country, tomorrowOnly, sort, now]);
+  }, [coaches, query, price, country, sort]);
 
   const resetFilters = () => {
     setQuery("");
     setPrice("all");
     setCountry("all");
-    setTomorrowOnly(false);
   };
 
-  const toggleFavorite = (n: number) =>
+  const toggleFavorite = (n: string) =>
     setFavorites((prev) => {
       const next = new Set(prev);
       if (next.has(n)) next.delete(n);
@@ -348,14 +272,6 @@ export default function MentorsPage({ filiere, initialLang }: { filiere: Filiere
               <option key={c} value={c}>{c}</option>
             ))}
           </select>
-          <button
-            type="button"
-            className={`${styles.chip} ${tomorrowOnly ? styles.chipActive : ""}`}
-            aria-pressed={tomorrowOnly}
-            onClick={() => setTomorrowOnly((v) => !v)}
-          >
-            {u.tomorrow}
-          </button>
         </div>
 
         <div className={styles.listHead}>
@@ -371,24 +287,25 @@ export default function MentorsPage({ filiere, initialLang }: { filiere: Filiere
         {list.length > 0 ? (
           <ul className={styles.list}>
             {list.map((c) => (
-              <li key={c.n}>
+              <li key={c.id}>
                 <CoachCard
                   coach={c}
                   lang={lang}
-                  now={now}
-                  favorite={favorites.has(c.n)}
-                  onFavorite={() => toggleFavorite(c.n)}
-                  onAction={(kind, slot) => setPending({ coach: c, kind, slot })}
+                  favorite={favorites.has(c.id)}
+                  onFavorite={() => toggleFavorite(c.id)}
+                  onAction={(kind) => setPending({ coach: c, kind })}
                 />
               </li>
             ))}
           </ul>
         ) : (
           <div className={styles.empty}>
-            <p>{u.empty}</p>
-            <button type="button" className={styles.btnGhost} onClick={resetFilters}>
-              {u.reset}
-            </button>
+            <p>{coaches.length > 0 ? u.empty : u.emptyTrack}</p>
+            {coaches.length > 0 && (
+              <button type="button" className={styles.btnGhost} onClick={resetFilters}>
+                {u.reset}
+              </button>
+            )}
           </div>
         )}
       </main>
@@ -402,11 +319,10 @@ export default function MentorsPage({ filiere, initialLang }: { filiere: Filiere
             <button type="button" className={styles.modalClose} onClick={() => setPending(null)} aria-label={u.close} autoFocus>
               ✕
             </button>
-            {pending.coach && <img src={pending.coach.photo} alt="" className={styles.modalAvatar} />}
+            {pending.coach && <span className={styles.modalAvatar}><img src={pending.coach.photo} alt="" /></span>}
             <h2 className={styles.modalTitle} id="continue-title">
               {pending.kind === "download" ? u.download : pending.kind === "book" ? u.modalBook(firstName) : u.modalMessage(firstName)}
             </h2>
-            {pending.slot && <p className={styles.modalSlot}>{pending.slot}</p>}
             <p className={styles.modalSub}>{pending.kind === "download" ? u.downloadSub : u.modalSub}</p>
             <div className={styles.qrGrid}>
               {[
