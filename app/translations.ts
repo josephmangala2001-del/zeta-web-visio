@@ -72,19 +72,6 @@ export type Translation = {
     items: { q: string; a: string }[];
   };
   modal: { title: string; subtitle: string; close: string };
-  auth: {
-    title: string;
-    subtitle: string;
-    googleBtn: string;
-    appleBtn: string;
-    orDivider: string;
-    emailPlaceholder: string;
-    passwordPlaceholder: string;
-    submitBtn: string;
-    forgotPassword: string;
-    noAccount: string;
-    signUpLink: string;
-  };
   footer: {
     tagline: string;
     tracks: string;
@@ -227,19 +214,6 @@ export const translations: Record<Lang, Translation> = {
       subtitle: "Scannez le QR code avec votre téléphone.",
       close: "Fermer",
     },
-    auth: {
-      title: "Se connecter",
-      subtitle: "Retrouvez vos séances et vos comptes-rendus.",
-      googleBtn: "Continuer avec Google",
-      appleBtn: "Continuer avec Apple",
-      orDivider: "ou",
-      emailPlaceholder: "Adresse e-mail",
-      passwordPlaceholder: "Mot de passe",
-      submitBtn: "Se connecter",
-      forgotPassword: "Mot de passe oublié ?",
-      noAccount: "Pas encore de compte ?",
-      signUpLink: "Créer un compte",
-    },
     footer: {
       tagline: "Simulations d'entretien en visio avec ceux qui recrutent.",
       tracks: "Filières",
@@ -380,19 +354,6 @@ export const translations: Record<Lang, Translation> = {
       title: "Get the app",
       subtitle: "Scan the QR code with your phone.",
       close: "Close",
-    },
-    auth: {
-      title: "Log in",
-      subtitle: "Get back to your sessions and reports.",
-      googleBtn: "Continue with Google",
-      appleBtn: "Continue with Apple",
-      orDivider: "or",
-      emailPlaceholder: "Email address",
-      passwordPlaceholder: "Password",
-      submitBtn: "Log in",
-      forgotPassword: "Forgot password?",
-      noAccount: "No account yet?",
-      signUpLink: "Create an account",
     },
     footer: {
       tagline: "Video mock interviews with the people who hire.",
