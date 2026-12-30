@@ -41,10 +41,10 @@ export default function ControlBar({
     >
       {/* Back button */}
       <button
-        onClick={() => router.push("/dashboard")}
+        onClick={() => router.push("/")}
         className="flex-shrink-0 w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-all active:scale-95 mr-3"
-        aria-label="Retour au dashboard"
-        title="Retour au dashboard"
+        aria-label="Retour à l’accueil"
+        title="Retour à l’accueil"
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D32F2F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
           <polyline points="15 18 9 12 15 6" />

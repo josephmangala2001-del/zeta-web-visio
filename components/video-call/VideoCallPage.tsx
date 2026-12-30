@@ -150,7 +150,7 @@ export default function VideoCallPage({
     if (callObject) {
       callObject.leave();
     }
-    window.location.href = "/dashboard";
+    window.location.href = "/";
   }, [callObject]);
 
   const sendMessage = useCallback(
