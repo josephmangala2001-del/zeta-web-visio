@@ -161,7 +161,6 @@ export const become: BecomeCopyFn = ({ min, max, tracks }) => ({
     { title: "迎接候选人", desc: "他们预约你的时间，你在 Zeeta 视频会议室进行面试。" },
   ],
   cta: "创建导师资料",
-  already: "已经是导师？进入我的空间",
   rate: "价格",
   perHour: "/ 小时",
   benefits: [

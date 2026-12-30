@@ -170,7 +170,6 @@ export const become: BecomeCopyFn = ({ min, max, tracks }) => ({
     { title: "Принимайте кандидатов", desc: "Они бронируют ваши слоты, а вы проводите сессию в видеокомнате Zeeta." },
   ],
   cta: "Создать профиль ментора",
-  already: "Уже ментор? Перейти в кабинет",
   rate: "Ставка",
   perHour: "/ час",
   benefits: [

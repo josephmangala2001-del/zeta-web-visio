@@ -131,16 +131,6 @@ export default function DashboardPage() {
           </div>
 
           <div className="flex items-center gap-4 sm:gap-6">
-            {/* Switch to Coach Dashboard */}
-            <Link 
-              href="/coach-dashboard" 
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-bold text-gray-500 hover:text-[#D32F2F] hover:bg-red-50 transition-all border border-transparent hover:border-red-100"
-              title="Basculer vers le Dashboard Coach"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
-              <span className="hidden sm:inline">Passer Coach</span>
-            </Link>
-
             {/* Actions: Settings & Notifications */}
             <div className="flex items-center gap-1">
               <button 

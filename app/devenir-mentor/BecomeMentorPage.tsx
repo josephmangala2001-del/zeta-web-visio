@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import styles from "./becomeMentor.module.css";
 import SiteNav from "../../components/site/SiteNav";
 import SiteFooter from "../../components/site/SiteFooter";
@@ -89,9 +88,6 @@ export default function BecomeMentorPage({ showcase, initialLang }: { showcase: 
             </ol>
             <div className={styles.ctaRow}>
               {ctaButton()}
-              <Link href="/coach-dashboard" className={styles.textLink}>
-                {c.already}
-              </Link>
             </div>
           </div>
           <div className={styles.heroVisual}>

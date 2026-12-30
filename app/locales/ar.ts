@@ -161,7 +161,6 @@ export const become: BecomeCopyFn = ({ min, max, tracks }) => ({
     { title: "استقبل المرشحين", desc: "يحجزون مواعيدك، وتدير الجلسة في غرفة الفيديو الخاصة بـ Zeeta." },
   ],
   cta: "أنشئ ملفي كمرشد",
-  already: "مرشد بالفعل؟ ادخل إلى مساحتي",
   rate: "السعر",
   perHour: "/ ساعة",
   benefits: [

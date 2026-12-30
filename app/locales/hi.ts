@@ -161,7 +161,6 @@ export const become: BecomeCopyFn = ({ min, max, tracks }) => ({
     { title: "उम्मीदवारों से मिलें", desc: "वे आपके स्लॉट बुक करते हैं, आप Zeeta वीडियो रूम में सत्र लेते हैं।" },
   ],
   cta: "मेरी मेंटर प्रोफ़ाइल बनाएँ",
-  already: "पहले से मेंटर हैं? मेरे स्पेस में जाएँ",
   rate: "शुल्क",
   perHour: "/ घंटा",
   benefits: [

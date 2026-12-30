@@ -40,7 +40,6 @@ export const become: BecomeCopyFn = ({ min, max, tracks }) => ({
     { title: "Meet candidates", desc: "They book your slots, you run the session in the Zeeta video room." },
   ],
   cta: "Create my mentor profile",
-  already: "Already a mentor? Go to my space",
   rate: "Rate",
   perHour: "/ hour",
   benefits: [

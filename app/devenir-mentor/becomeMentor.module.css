@@ -120,17 +120,6 @@
   margin-top: 40px;
 }
 
-.textLink {
-  color: var(--ink);
-  font-weight: 600;
-  font-size: 15px;
-  text-underline-offset: 4px;
-}
-
-.textLink:hover {
-  color: var(--red-text);
-}
-
 /* ─── HERO ─── */
 .hero {
   max-width: var(--max);

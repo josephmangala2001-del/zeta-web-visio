@@ -39,7 +39,6 @@ export type BecomeCopy = {
   subtitle: string;
   steps: { title: string; desc: string }[];
   cta: string;
-  already: string;
   rate: string;
   perHour: string;
   benefits: { title: string; desc: string }[];
