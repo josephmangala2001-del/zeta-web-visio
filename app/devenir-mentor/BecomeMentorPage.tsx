@@ -12,6 +12,15 @@ import { useSiteLang } from "../useSiteLang";
 import type { Showcase } from "../mentors/liveCoaches";
 import { translations } from "../translations";
 
+/* Made-up mentor, illustration only. The price sits inside the real range quoted on the page. */
+const heroCoach = {
+  name: "Jean-Marc Ekotto",
+  photo: "https://images.unsplash.com/photo-1580411402629-e0cdf76f3d3b?fit=crop&crop=faces&q=80",
+  title: "Directeur Conseil Opérationnel",
+  company: "Accenture",
+  price: 65,
+};
+
 function ZArrow({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
@@ -34,7 +43,7 @@ function PhotoStack({ src, alt, className }: { src: string; alt: string; classNa
 
 export default function BecomeMentorPage({ showcase, initialLang }: { showcase: Showcase; initialLang: Lang }) {
   // Real price range of the mentors on Zeeta, shown as a benchmark.
-  const { minPrice, maxPrice, second: heroCoach, featured: quoteCoach } = showcase;
+  const { minPrice, maxPrice, featured: quoteCoach } = showcase;
   const [lang, setLang] = useSiteLang(initialLang);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [modal, setModal] = useState<"profile" | "download" | null>(null);
@@ -85,33 +94,29 @@ export default function BecomeMentorPage({ showcase, initialLang }: { showcase: 
               </Link>
             </div>
           </div>
-          {heroCoach && (
-            <div className={styles.heroVisual}>
-              <PhotoStack src={heroCoach.photo} alt={heroCoach.name} />
-              <div className={styles.heroBadge}>
-                <img src={heroCoach.photo} alt="" />
-                <span>
-                  <strong>
-                    {heroCoach.name}
-                    {heroCoach.verified && (
-                      <svg className={styles.verified} viewBox="0 0 24 24" aria-hidden="true">
-                        <path
-                          fill="currentColor"
-                          d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"
-                        />
-                      </svg>
-                    )}
-                  </strong>
-                  {[heroCoach.title, heroCoach.experiences[0]?.company].filter(Boolean).join(" · ")}
-                </span>
-              </div>
-              <div className={styles.heroPrice}>
-                <span>{c.rate}</span>
-                <strong>{formatPrice(heroCoach.price, lang)}</strong>
-                <span>{c.perHour}</span>
-              </div>
+          <div className={styles.heroVisual}>
+            <PhotoStack src={`${heroCoach.photo}&w=900&h=1000`} alt={heroCoach.name} />
+            <div className={styles.heroBadge}>
+              <img src={`${heroCoach.photo}&w=160&h=160`} alt="" />
+              <span>
+                <strong>
+                  {heroCoach.name}
+                  <svg className={styles.verified} viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"
+                    />
+                  </svg>
+                </strong>
+                {heroCoach.title} · {heroCoach.company}
+              </span>
             </div>
-          )}
+            <div className={styles.heroPrice}>
+              <span>{c.rate}</span>
+              <strong>{formatPrice(heroCoach.price, lang)}</strong>
+              <span>{c.perHour}</span>
+            </div>
+          </div>
         </section>
 
         {/* ─── BENEFITS ─── */}

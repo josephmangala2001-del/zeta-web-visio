@@ -163,15 +163,13 @@ export async function getLiveCoaches(filiere: FiliereId): Promise<LiveCoach[]> {
   return (await listedCoaches()).filter((c) => c.filieres.includes(filiere));
 }
 
-/** Mentors et chiffres montrés sur l'accueil, « À propos » et « Devenir mentor ». */
+/** Mentors et chiffres montrés sur « À propos » et « Devenir mentor ». */
 export type Showcase = {
   count: number;
   minPrice: number;
   maxPrice: number;
   /** Mentor le plus avancé : avis d'abord, puis identité vérifiée. */
   featured: LiveCoach | null;
-  /** Un autre mentor, pour ne pas montrer deux fois le même sur une page. */
-  second: LiveCoach | null;
   photos: string[];
 };
 
@@ -181,15 +179,13 @@ export async function getShowcase(): Promise<Showcase> {
     (a, b) => b.reviews - a.reviews || Number(b.verified) - Number(a.verified) || a.id.localeCompare(b.id),
   );
   // La fiche mise en avant sert aussi de citation : il lui faut une vraie présentation.
-  const featured = ranked.find((c) => c.bio.length >= 30) ?? null;
   const prices = list.map((c) => c.price);
   return {
     count: list.length,
     // Base injoignable : dernière fourchette connue (décembre 2026).
     minPrice: prices.length ? Math.min(...prices) : 55,
     maxPrice: prices.length ? Math.max(...prices) : 65,
-    featured,
-    second: ranked.find((c) => c !== featured) ?? null,
+    featured: ranked.find((c) => c.bio.length >= 30) ?? null,
     photos: ranked.slice(0, 6).map((c) => c.photo),
   };
 }
