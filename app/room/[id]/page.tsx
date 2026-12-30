@@ -65,10 +65,10 @@ export default function VideoRoomPage() {
     <DailyProvider callObject={callObject}>
       <VideoCallPage
         roomUrl={ROOM_URL}
-        sessionTitle={`Séance avec la salle : ${roomId}`}
+        sessionTitle={`Session in room: ${roomId}`}
         sessionDate=""
         userName="Utilisateur"
-        userRole="Élève"
+        userRole="Student"
       />
     </DailyProvider>
   );

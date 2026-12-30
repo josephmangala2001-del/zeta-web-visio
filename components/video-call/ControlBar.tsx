@@ -43,8 +43,8 @@ export default function ControlBar({
       <button
         onClick={() => router.push("/")}
         className="flex-shrink-0 w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-all active:scale-95 mr-3"
-        aria-label="Retour à l’accueil"
-        title="Retour à l’accueil"
+        aria-label="Back to home"
+        title="Back to home"
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D32F2F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
           <polyline points="15 18 9 12 15 6" />
@@ -73,7 +73,7 @@ export default function ControlBar({
         <ControlButton
           onClick={onToggleCamera}
           active={!isCameraMuted}
-          label={isCameraMuted ? "Activer la caméra" : "Couper la caméra"}
+          label={isCameraMuted ? "Turn camera on" : "Turn camera off"}
           activeColor="#D32F2F"
           inactiveColor="rgba(255,255,255,0.08)"
           activeBg={!isCameraMuted}
@@ -88,7 +88,7 @@ export default function ControlBar({
         <ControlButton
           onClick={onToggleScreenShare}
           active={isScreenSharing}
-          label={isScreenSharing ? "Arrêter le partage" : "Partager l'écran"}
+          label={isScreenSharing ? "Stop sharing" : "Share screen"}
           activeColor="#D32F2F"
           inactiveColor="rgba(255,255,255,0.08)"
           activeBg={isScreenSharing}
@@ -106,7 +106,7 @@ export default function ControlBar({
         <ControlButton
           onClick={onToggleRecording}
           active={isRecording}
-          label={isRecording ? "Arrêter l'enregistrement" : "Enregistrer"}
+          label={isRecording ? "Stop recording" : "Record"}
           activeColor="#D32F2F"
           inactiveColor="rgba(255,255,255,0.08)"
           activeBg={isRecording}
@@ -158,13 +158,13 @@ export default function ControlBar({
         onClick={onEndCall}
         className="flex-shrink-0 px-5 py-2.5 rounded-xl text-white font-bold text-[13px] transition-all hover:scale-[1.02] active:scale-95 shadow-lg shadow-red-900/30 flex items-center gap-2"
         style={{ background: "linear-gradient(135deg, #D32F2F, #B71C1C)" }}
-        aria-label="Terminer l'appel"
+        aria-label="End call"
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
           <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/>
           <line x1="1" x2="23" y1="1" y2="23"/>
         </svg>
-        Terminer
+        End
       </button>
     </div>
   );

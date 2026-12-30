@@ -68,7 +68,7 @@ export default function ChatSidebar({
                 : "text-white/40 hover:text-white/60"
             }`}
           >
-            ⭐ Noter
+            ⭐ Rate
           </button>
         </div>
       </div>
@@ -81,7 +81,7 @@ export default function ChatSidebar({
             {messages.length === 0 && (
               <div className="flex flex-col items-center justify-center h-full gap-3 opacity-30">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                <p className="text-white/60 text-xs font-medium text-center">Aucun message pour le moment.<br/>Commencez la conversation !</p>
+                <p className="text-white/60 text-xs font-medium text-center">No messages yet.<br/>Start the conversation!</p>
               </div>
             )}
             {messages.map((msg) => (
@@ -98,15 +98,15 @@ export default function ChatSidebar({
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="Écrire un message..."
+                placeholder="Write a message..."
                 className="flex-1 bg-transparent outline-none text-[13px] font-medium text-white placeholder:text-white/25"
               />
               <button
                 onClick={handleSend}
                 disabled={!inputText.trim()}
                 className="flex-shrink-0 w-[32px] h-[32px] rounded-lg flex items-center justify-center transition-all hover:scale-105 active:scale-95 disabled:opacity-20 bg-[#D32F2F] shadow-sm shadow-red-900/30"
-                aria-label="Envoyer"
-                title="Envoyer"
+                aria-label="Send"
+                title="Send"
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5">
                   <line x1="22" y1="2" x2="11" y2="13" />
@@ -124,9 +124,9 @@ export default function ChatSidebar({
               <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
             </svg>
           </div>
-          <p className="text-white text-[15px] font-bold">Évaluer la séance</p>
+          <p className="text-white text-[15px] font-bold">Rate the session</p>
           <p className="text-white/30 text-[13px] font-medium leading-relaxed">
-            La notation sera disponible à la fin de la séance.
+            You can rate the session once it ends.
           </p>
           <div className="flex gap-2 mt-2">
             {[1,2,3,4,5].map(s => (

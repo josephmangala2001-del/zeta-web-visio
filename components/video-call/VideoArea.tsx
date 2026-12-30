@@ -60,7 +60,7 @@ export default function VideoArea({
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
                 </span>
-                <p className="text-white/40 text-[13px] font-medium">En attente de connexion…</p>
+                <p className="text-white/40 text-[13px] font-medium">Waiting to connect…</p>
               </div>
             </div>
           </div>
@@ -83,7 +83,7 @@ export default function VideoArea({
         <button
           onClick={toggleFullscreen}
           className="absolute top-4 right-4 w-9 h-9 rounded-xl bg-black/40 backdrop-blur-xl border border-white/10 flex items-center justify-center hover:bg-black/60 transition-all active:scale-95"
-          aria-label="Plein écran"
+          aria-label="Full screen"
         >
           {isFullscreen ? (
             <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" className="w-4 h-4">
@@ -113,13 +113,13 @@ export default function VideoArea({
             />
           ) : (
             <div className="w-full h-full bg-gray-800 flex items-center justify-center">
-              <span className="text-white/60 text-[12px] font-bold">Moi</span>
+              <span className="text-white/60 text-[12px] font-bold">You</span>
             </div>
           )}
 
           {/* "Me" label + mic status */}
           <div className="absolute bottom-2 left-2 bg-black/50 backdrop-blur-sm rounded-lg px-2 py-0.5">
-            <span className="text-white text-[10px] font-bold">Moi</span>
+            <span className="text-white text-[10px] font-bold">You</span>
           </div>
           <div className="absolute bottom-1.5 right-1.5">
             <div className={`w-6 h-6 rounded-lg flex items-center justify-center ${isMicMuted ? "bg-red-500" : "bg-[#D32F2F]"}`}>

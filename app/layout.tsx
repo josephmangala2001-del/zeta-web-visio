@@ -24,7 +24,7 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Zeeta",
   description:
-    "Entraînez-vous en visio avec des professionnels de la banque, du conseil et de la tech. Un compte-rendu écrit après chaque séance.",
+    "Practice over video with professionals from banking, consulting and tech. A written report after every session.",
 };
 
 export default function RootLayout({
@@ -33,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>
         <PageTransition>{children}</PageTransition>
       </body>

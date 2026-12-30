@@ -1,7 +1,7 @@
-/* Site languages: French (default), then the most spoken languages in the world. */
+/* Site languages: English (default), French, then the most spoken languages in the world. */
 export const languages = [
-  { code: "fr", label: "Français", locale: "fr-FR" },
   { code: "en", label: "English", locale: "en-GB" },
+  { code: "fr", label: "Français", locale: "fr-FR" },
   { code: "zh", label: "中文", locale: "zh-CN" },
   { code: "hi", label: "हिन्दी", locale: "hi-IN" },
   { code: "es", label: "Español", locale: "es-ES" },
@@ -12,6 +12,8 @@ export const languages = [
 
 export type Lang = (typeof languages)[number]["code"];
 
+export const DEFAULT_LANG: Lang = "en";
+
 export function isLang(value: unknown): value is Lang {
   return languages.some((l) => l.code === value);
 }
@@ -20,9 +22,9 @@ export function localeOf(lang: Lang): string {
   return languages.find((l) => l.code === lang)!.locale;
 }
 
-/* Query string that carries the language to another page (French needs none). */
+/* Query string that carries the language to another page (the default one needs none). */
 export function langQuery(lang: Lang): string {
-  return lang === "fr" ? "" : `?lang=${lang}`;
+  return lang === DEFAULT_LANG ? "" : `?lang=${lang}`;
 }
 
 export function formatPrice(amount: number, lang: Lang): string {

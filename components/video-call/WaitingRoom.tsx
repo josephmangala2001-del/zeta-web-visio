@@ -28,7 +28,7 @@ const CameraPreview = () => {
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
           <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
         </span>
-        Aperçu caméra
+        Camera preview
       </div>
 
       {videoTrack ? (
@@ -47,7 +47,7 @@ const CameraPreview = () => {
               <line x1="1" x2="23" y1="1" y2="23"/>
             </svg>
           </div>
-          <p className="text-white/40 text-sm font-medium">Caméra désactivée</p>
+          <p className="text-white/40 text-sm font-medium">Camera off</p>
         </div>
       )}
 
@@ -142,7 +142,7 @@ export default function WaitingRoom({ roomUrl, onJoin }: WaitingRoomProps) {
               </button>
               <button
                 className="w-12 h-12 rounded-xl bg-white/10 border border-white/20 backdrop-blur-xl flex items-center justify-center text-white hover:bg-white/20 transition-all active:scale-95 shadow-lg shadow-black/20"
-                title="Paramètres de l'appareil"
+                title="Device settings"
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
               </button>
@@ -155,7 +155,7 @@ export default function WaitingRoom({ roomUrl, onJoin }: WaitingRoomProps) {
               <div className="w-8 h-8 rounded-lg bg-[#D32F2F]/10 flex items-center justify-center">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D32F2F" strokeWidth="2.5"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
               </div>
-              <span className="text-[10px] font-black text-white/40 tracking-[0.15em] uppercase">Test Micro</span>
+              <span className="text-[10px] font-black text-white/40 tracking-[0.15em] uppercase">Mic test</span>
               <div className="flex gap-1 ml-1">
                 {[...Array(10)].map((_, i) => (
                   <div key={i} className={`w-5 h-1.5 rounded-full transition-all ${i < 3 ? 'bg-[#D32F2F]' : 'bg-white/10'}`}></div>
@@ -167,7 +167,7 @@ export default function WaitingRoom({ roomUrl, onJoin }: WaitingRoomProps) {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
               </span>
-              <span className="text-[10px] font-black text-green-400 tracking-wider uppercase">Actif</span>
+              <span className="text-[10px] font-black text-green-400 tracking-wider uppercase">Active</span>
             </div>
           </div>
         </div>
@@ -180,16 +180,16 @@ export default function WaitingRoom({ roomUrl, onJoin }: WaitingRoomProps) {
             <div className="flex items-center gap-3 mb-4">
               <img src="/zeeta-logo.png" alt="Zeeta" className="h-8 object-contain" />
             </div>
-            <h1 className="text-3xl font-black text-white mb-2 tracking-tight">Salle d&apos;attente</h1>
+            <h1 className="text-3xl font-black text-white mb-2 tracking-tight">Waiting room</h1>
             <p className="text-white/50 font-medium text-sm">
-              Séance de Coaching en visio • <span className="text-[#D32F2F] font-bold">Session ZC-2026</span>
+              Video coaching session • <span className="text-[#D32F2F] font-bold">Session ZC-2026</span>
             </p>
           </div>
 
           {/* Online participants */}
           <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5">
             <div className="flex items-center justify-between mb-4">
-              <span className="text-[10px] font-black text-white/40 tracking-[0.15em] uppercase">Déjà en ligne ({participantCount})</span>
+              <span className="text-[10px] font-black text-white/40 tracking-[0.15em] uppercase">Already online ({participantCount})</span>
               <div className="flex items-center gap-1.5 bg-green-500/10 text-green-400 text-[10px] font-black px-3 py-1 rounded-lg border border-green-500/20">
                 <span className="relative flex h-1.5 w-1.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
@@ -206,7 +206,7 @@ export default function WaitingRoom({ roomUrl, onJoin }: WaitingRoomProps) {
               </div>
               <div>
                 <p className="text-white text-sm font-bold">Adam Joseph</p>
-                <p className="text-white/40 text-xs font-medium">Coach • En attente</p>
+                <p className="text-white/40 text-xs font-medium">Coach • Waiting</p>
               </div>
             </div>
 
@@ -221,7 +221,7 @@ export default function WaitingRoom({ roomUrl, onJoin }: WaitingRoomProps) {
             onClick={onJoin}
             className="w-full bg-gradient-to-r from-[#D32F2F] to-[#B71C1C] hover:from-[#B71C1C] hover:to-[#8B0000] text-white py-4 rounded-xl font-bold text-lg flex items-center justify-center gap-3 transition-all hover:scale-[1.01] active:scale-[0.98] shadow-xl shadow-red-900/30 animate-pulseGlow"
           >
-            Rejoindre la réunion
+            Join the meeting
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </button>
 
@@ -231,18 +231,18 @@ export default function WaitingRoom({ roomUrl, onJoin }: WaitingRoomProps) {
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
               <span className="text-xs font-medium truncate text-white/30">{roomUrl}</span>
             </div>
-            <button className="text-xs font-bold text-[#D32F2F] hover:text-red-400 whitespace-nowrap transition-colors">Copier le lien</button>
+            <button className="text-xs font-bold text-[#D32F2F] hover:text-red-400 whitespace-nowrap transition-colors">Copy link</button>
           </div>
 
           {/* Device Info */}
           <div className="flex gap-3">
             <div className="flex-1 bg-white/5 border border-white/10 rounded-xl p-3.5 hover:border-white/15 transition-all">
-              <p className="text-[9px] font-black text-white/25 uppercase tracking-[0.15em] mb-1">Haut-parleurs</p>
-              <p className="text-[11px] font-bold text-white/60 truncate">{currentSpeaker?.device.label || "Par défaut"}</p>
+              <p className="text-[9px] font-black text-white/25 uppercase tracking-[0.15em] mb-1">Speakers</p>
+              <p className="text-[11px] font-bold text-white/60 truncate">{currentSpeaker?.device.label || "Default"}</p>
             </div>
             <div className="flex-1 bg-white/5 border border-white/10 rounded-xl p-3.5 hover:border-white/15 transition-all">
-              <p className="text-[9px] font-black text-white/25 uppercase tracking-[0.15em] mb-1">Caméra</p>
-              <p className="text-[11px] font-bold text-white/60 truncate">{currentCam?.device.label || "Par défaut"}</p>
+              <p className="text-[9px] font-black text-white/25 uppercase tracking-[0.15em] mb-1">Camera</p>
+              <p className="text-[11px] font-bold text-white/60 truncate">{currentCam?.device.label || "Default"}</p>
             </div>
           </div>
         </div>

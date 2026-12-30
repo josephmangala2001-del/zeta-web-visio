@@ -24,7 +24,7 @@ interface VideoCallPageProps {
 
 export default function VideoCallPage({
   roomUrl,
-  sessionTitle = "Séance Joseph & Hugo - Simulation entretien technique",
+  sessionTitle = "Zeeta session",
   sessionDate = "June 12th, 2022 | 11:00 AM",
   userName = "Adam Joseph",
   userRole = "Coach",
@@ -53,7 +53,7 @@ export default function VideoCallPage({
           console.error("Failed to join room:", err);
           setJoinError(
             err.message?.includes("not found")
-              ? "Cette salle de visio n'existe pas encore. Veuillez créer la salle sur Daily.co."
+              ? "This video room does not exist yet."
               : `Erreur de connexion: ${err.message}`
           );
         });
@@ -75,7 +75,7 @@ export default function VideoCallPage({
     useCallback((event: { error?: { type?: string; msg?: string } }) => {
       console.error("Daily error:", event);
       if (event?.error?.type === "not-found") {
-        setJoinError("Salle non trouvée. Vérifiez le lien de la visio.");
+        setJoinError("Room not found. Check your video link.");
       }
     }, [])
   );

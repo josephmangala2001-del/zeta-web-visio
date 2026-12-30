@@ -9,7 +9,7 @@ interface HeaderProps {
 }
 
 export default function Header({
-  title = "Séance Joseph & Hugo - Simulation entretien technique",
+  title = "Zeeta session",
   date = "June 12th, 2022 | 11:00 AM",
   userName = "Adam Joseph",
   userRole = "Coach",
