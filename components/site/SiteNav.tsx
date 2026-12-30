@@ -35,7 +35,7 @@ export default function SiteNav({
   }, [menuOpen]);
 
   return (
-    <header className={`${styles.header} ${menuOpen ? styles.headerMenuOpen : ""}`}>
+    <header style={{ viewTransitionName: "site-nav" }} className={`${styles.header} ${menuOpen ? styles.headerMenuOpen : ""}`}>
       <nav className={styles.nav} aria-label={nav.menu}>
         <Link href={`/${q}`} aria-label="Zeeta" className={styles.navBrand}>
           <img src="/zeeta-wordmark-white.png" alt="Zeeta" className={styles.navLogo} />

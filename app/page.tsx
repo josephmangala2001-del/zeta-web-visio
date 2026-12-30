@@ -89,6 +89,8 @@ const testimonialAuthors = [
 
 /* Real screenshots from the Zeeta mobile app (iPhone, 828×1792). */
 const candidateScreens = ["connexion", "recherche-mentors", "profil-mentor", "gerer-seance"];
+/* What the front phone of the hero plays: browse, open a mentor, manage the session. */
+const heroScreens = ["recherche-mentors", "profil-mentor", "gerer-seance"];
 const mentorScreens = ["mentor-agenda", "mentor-dashboard", "mentor-candidats"];
 
 
@@ -271,7 +273,7 @@ export default function HomePage() {
   return (
     <div className={styles.page}>
       {/* ─── NAVBAR ─── */}
-      <header className={`${styles.header} ${scrolled ? styles.headerScrolled : ""} ${menuOpen ? styles.headerMenuOpen : ""}`}>
+      <header style={{ viewTransitionName: "site-nav" }} className={`${styles.header} ${scrolled ? styles.headerScrolled : ""} ${menuOpen ? styles.headerMenuOpen : ""}`}>
         <nav className={styles.nav} aria-label={t.nav.menu}>
           <a href="#top" className={styles.navBrand} aria-label="Zeeta">
             <img src="/zeeta-wordmark-white.png" alt="Zeeta" className={styles.navLogo} />
@@ -356,7 +358,11 @@ export default function HomePage() {
                 <img src={screenSrc("connexion", lang)} alt={t.hero.phoneAlts[0]} width={828} height={1792} />
               </div>
               <div className={`${styles.iphone} ${styles.iphoneFront}`}>
-                <img src={screenSrc("recherche-mentors", lang)} alt={t.hero.phoneAlts[1]} width={828} height={1792} />
+                <div className={styles.iphoneScreen}>
+                  {heroScreens.map((name, i) => (
+                    <img key={name} src={screenSrc(name, lang)} alt={i === 0 ? t.hero.phoneAlts[1] : ""} width={828} height={1792} />
+                  ))}
+                </div>
               </div>
             </div>
           </div>

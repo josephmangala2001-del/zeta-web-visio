@@ -19,6 +19,9 @@ function localisedScreens(): Record<string, string[]> {
 }
 
 const nextConfig: NextConfig = {
+  experimental: {
+    viewTransition: true,
+  },
   env: {
     NEXT_PUBLIC_SCREENS: JSON.stringify(localisedScreens()),
   },

@@ -395,6 +395,33 @@
   margin-top: 56px;
 }
 
+/* The two phones slide apart from one stack as the section scrolls in. */
+@supports (animation-timeline: view()) {
+  .phone {
+    animation: splitStart linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 40%;
+  }
+
+  .phoneOffset {
+    animation-name: splitEnd;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone {
+    animation: none;
+  }
+}
+
+@keyframes splitStart {
+  from { transform: translateX(calc(50% + 10px)) rotate(-5deg); }
+}
+
+@keyframes splitEnd {
+  from { transform: translateX(calc(-50% - 10px)) rotate(5deg); }
+}
+
 /* ─── QUOTE ─── */
 .quote {
   max-width: var(--max);

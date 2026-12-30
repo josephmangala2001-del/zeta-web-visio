@@ -157,3 +157,28 @@
 .animate-fadeIn     { animation: fadeInUp 0.35s ease both; }
 .animate-slideInRight { animation: slideInRight 0.5s ease both; }
 .animate-float      { animation: float 2s ease-in-out infinite; }
+
+/* ─── Page transitions (components/site/PageTransition.tsx) ─── */
+::view-transition-old(.page-push) {
+  animation: page-leave 0.18s ease-in both;
+}
+::view-transition-new(.page-push) {
+  animation: page-arrive 0.42s cubic-bezier(0.32, 0.72, 0, 1) 0.08s both;
+}
+/* The nav bar stays put while the page moves under it. */
+::view-transition-group(site-nav) {
+  z-index: 10;
+}
+@keyframes page-leave {
+  to { opacity: 0; transform: translateX(-60px); }
+}
+@keyframes page-arrive {
+  from { opacity: 0; transform: translateX(120px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
