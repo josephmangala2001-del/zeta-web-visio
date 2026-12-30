@@ -117,6 +117,7 @@ export const site: Translation = {
     privacy: "الخصوصية",
     terms: "شروط الاستخدام",
     mentions: "إشعار قانوني",
+    coachTerms: "شروط المرشدين",
     copyright: "© 2026 Zeeta. جميع الحقوق محفوظة.",
   },
 };

@@ -126,6 +126,7 @@ export const site: Translation = {
     privacy: "Конфиденциальность",
     terms: "Условия использования",
     mentions: "Юридическая информация",
+    coachTerms: "Условия для менторов",
     copyright: "© 2026 Zeeta. Все права защищены.",
   },
 };

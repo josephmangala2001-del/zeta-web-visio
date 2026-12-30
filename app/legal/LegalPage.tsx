@@ -9,9 +9,9 @@ import { pagesCopy } from "../locales";
 import { localeOf, type Lang } from "../i18n";
 import type { LegalBlock, LegalDoc } from "./documents";
 
-/* Highlights the [placeholders] still to fill in. */
+/* Highlights the [placeholders] still to fill in and renders **bold**. */
 function Text({ value }: { value: string }) {
-  const parts = value.split(/(\[[^\]]+\])/g);
+  const parts = value.split(/(\[[^\]]+\]|\*\*[^*]+\*\*)/g);
   return (
     <>
       {parts.map((part, i) =>
@@ -19,6 +19,8 @@ function Text({ value }: { value: string }) {
           <mark key={i} className={styles.todo}>
             {part}
           </mark>
+        ) : part.startsWith("**") ? (
+          <strong key={i}>{part.slice(2, -2)}</strong>
         ) : (
           <Fragment key={i}>{part}</Fragment>
         ),
@@ -35,6 +37,34 @@ function Block({ block }: { block: LegalBlock }) {
       </p>
     );
   }
+  if ("rows" in block) {
+    return (
+      <div className={styles.tableWrap} tabIndex={0}>
+        <table>
+          <thead>
+            <tr>
+              {block.head.map((cell) => (
+                <th key={cell} scope="col">
+                  <Text value={cell} />
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {block.rows.map((row) => (
+              <tr key={row[0]}>
+                {row.map((cell, i) => (
+                  <td key={i}>
+                    <Text value={cell} />
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
   return (
     <ul>
       {block.list.map((item) => (
@@ -46,11 +76,11 @@ function Block({ block }: { block: LegalBlock }) {
   );
 }
 
-export default function LegalPage({ doc, kind, initialLang }: { doc: LegalDoc; kind: "privacy" | "terms" | "mentions"; initialLang: Lang }) {
+export default function LegalPage({ doc, kind, initialLang }: { doc: LegalDoc; kind: "privacy" | "terms" | "mentions" | "coachTerms"; initialLang: Lang }) {
   const [lang, setLang] = useSiteLang(initialLang);
   const title = translations[lang].footer[kind];
   const c = pagesCopy[lang].legal;
-  const hasTodo = JSON.stringify(doc).includes("[");
+  const hasTodo = /\[[^"{[\]]/.test(JSON.stringify(doc));
 
   return (
     <SiteShell lang={lang} onLangChange={setLang}>

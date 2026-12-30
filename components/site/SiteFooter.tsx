@@ -38,6 +38,7 @@ export default function SiteFooter({ lang }: { lang: Lang }) {
             <p>{t.footer.legal}</p>
             <Link href={`/confidentialite${q}`}>{t.footer.privacy}</Link>
             <Link href={`/cgu${q}`}>{t.footer.terms}</Link>
+            <Link href={`/conditions-coachs${q}`}>{t.footer.coachTerms}</Link>
             <Link href={`/mentions-legales${q}`}>{t.footer.mentions}</Link>
           </div>
         </nav>

@@ -129,6 +129,37 @@
   color: var(--red);
 }
 
+.section strong {
+  color: var(--ink);
+}
+
+.tableWrap {
+  margin-block: 12px;
+  overflow-x: auto;
+}
+
+.tableWrap table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.tableWrap th,
+.tableWrap td {
+  padding: 10px 14px 10px 0;
+  border-bottom: 1px solid #e6e8ec;
+  text-align: start;
+  vertical-align: top;
+  color: var(--ink-soft);
+}
+
+.tableWrap th {
+  color: var(--ink);
+  font-weight: 700;
+}
+
 .todo {
   padding: 1px 5px;
   border-radius: 6px;
@@ -139,7 +170,7 @@
 
 @media (max-width: 960px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .toc {

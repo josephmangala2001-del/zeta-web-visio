@@ -117,6 +117,7 @@ export const site: Translation = {
     privacy: "Privacidade",
     terms: "Termos de utilização",
     mentions: "Aviso legal",
+    coachTerms: "Condições para mentores",
     copyright: "© 2026 Zeeta. Todos os direitos reservados.",
   },
 };

@@ -8,7 +8,7 @@ import { useSiteLang } from "../useSiteLang";
 import { pagesCopy } from "../locales";
 import { langQuery, type Lang } from "../i18n";
 
-const EMAIL = "contact@zeeta.app";
+const EMAIL = "contact@zeeta.fr";
 
 const topicIcons = [
   // candidate: graduation cap

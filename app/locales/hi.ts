@@ -117,6 +117,7 @@ export const site: Translation = {
     privacy: "गोपनीयता",
     terms: "उपयोग की शर्तें",
     mentions: "कानूनी सूचना",
+    coachTerms: "मेंटर की शर्तें",
     copyright: "© 2026 Zeeta. सर्वाधिकार सुरक्षित।",
   },
 };

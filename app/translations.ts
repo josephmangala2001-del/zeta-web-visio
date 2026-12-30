@@ -83,6 +83,7 @@ export type Translation = {
     privacy: string;
     terms: string;
     mentions: string;
+    coachTerms: string;
     copyright: string;
   };
 };
@@ -225,6 +226,7 @@ export const translations: Record<Lang, Translation> = {
       privacy: "Confidentialité",
       terms: "CGU",
       mentions: "Mentions légales",
+      coachTerms: "Conditions coachs",
       copyright: "© 2026 Zeeta. Tous droits réservés.",
     },
   },
@@ -366,6 +368,7 @@ export const translations: Record<Lang, Translation> = {
       privacy: "Privacy",
       terms: "Terms",
       mentions: "Legal notice",
+      coachTerms: "Mentor terms",
       copyright: "© 2026 Zeeta. All rights reserved.",
     },
   },
