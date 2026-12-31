@@ -475,7 +475,7 @@ export const cgu: LegalDoc = {
             ],
             [
               "Séance incluse dans un abonnement",
-              "pas de remboursement en argent ; la séance est recréditée dans l'abonnement si l'annulation intervient plus de 24 h avant"
+              "pas de remboursement en argent ; la séance est recréditée dans l'abonnement si l'annulation intervient plus de 24 h avant, si le Coach annule ou s'il est absent ; sinon elle reste décomptée"
             ]
           ]
         },
