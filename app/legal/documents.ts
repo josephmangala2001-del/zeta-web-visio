@@ -438,7 +438,7 @@ export const cgu: LegalDoc = {
           list: [
             "Le prix affiché sur le profil est fixé librement par le Coach. Les frais de service de 12 % s'y ajoutent ; ils sont affichés, avec le prix total toutes taxes comprises, avant le paiement.",
             "Le paiement s'effectue par carte bancaire ou par les autres moyens proposés au moment du paiement (Google Pay, par exemple), via notre prestataire **Stripe**. Zeeta encaisse le paiement au nom et pour le compte du Coach et lui reverse le prix de la séance ; les frais de service reviennent à Zeeta.",
-            "Un **abonnement** à un Coach donne droit à un nombre de séances par mois. Il est payé **en une fois**, sans prélèvement automatique ni reconduction. [À COMPLÉTER : durée de validité d'un abonnement payé]"
+            "Un **abonnement** à un Coach donne droit à un nombre de séances défini. Il est payé **en une fois**, sans prélèvement automatique ni reconduction. Il est valable **un mois** à compter du paiement : ses séances doivent avoir lieu avant cette échéance, et celles qui n'ont pas été utilisées ne sont ni reportées ni remboursées. Si le Coach annule une séance ou ne s'y présente pas, l'abonnement est prolongé si nécessaire pour laisser à l'Élève au moins 7 jours pour la reprendre."
           ]
         }
       ]
@@ -475,7 +475,7 @@ export const cgu: LegalDoc = {
             ],
             [
               "Séance incluse dans un abonnement",
-              "pas de remboursement en argent ; la séance est recréditée dans le quota du mois si l'annulation intervient plus de 24 h avant"
+              "pas de remboursement en argent ; la séance est recréditée dans l'abonnement si l'annulation intervient plus de 24 h avant"
             ]
           ]
         },
