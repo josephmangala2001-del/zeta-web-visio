@@ -1,18 +1,11 @@
 import type { Metadata } from "next";
-import { Schibsted_Grotesk, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Geologica, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import PageTransition from "../components/site/PageTransition";
 
-const display = Schibsted_Grotesk({
-  subsets: ["latin"],
-  weight: ["600", "700", "800", "900"],
-  variable: "--font-display",
-});
-
-const body = Hanken_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-body",
+const geologica = Geologica({
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  variable: "--font-geologica",
 });
 
 const mono = JetBrains_Mono({
@@ -24,7 +17,7 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Zeeta",
   description:
-    "Practice over video with professionals from banking, consulting and tech. A written report after every session.",
+    "An app to prepare your interviews with professionals, and a headhunting firm in finance, tech and consulting.",
 };
 
 export default function RootLayout({
@@ -33,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="en" className={`${geologica.variable} ${mono.variable}`}>
       <body>
         <PageTransition>{children}</PageTransition>
       </body>

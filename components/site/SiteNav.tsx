@@ -2,26 +2,20 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import styles from "./siteNav.module.css";
 import LangSelect from "./LangSelect";
 import { langQuery, type Lang } from "../../app/i18n";
 import { translations } from "../../app/translations";
+import { talentCopy } from "../../app/locales/talent";
 
-/* Navigation of the inner pages: same pill as the landing page once scrolled.
-   Below 1140px the links fold into a menu opened from the toggle. */
-export default function SiteNav({
-  lang,
-  onLangChange,
-  active,
-  onDownload,
-}: {
-  lang: Lang;
-  onLangChange: (lang: Lang) => void;
-  active?: "find" | "become";
-  onDownload: () => void;
-}) {
+/* Laid out like the table of the home page: candidates on one side of the logo, companies and
+   jobs on the other. Below 1280px both sides fold into a menu opened from the toggle. */
+export default function SiteNav({ lang, onLangChange, onDownload }: { lang: Lang; onLangChange: (lang: Lang) => void; onDownload: () => void }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const nav = translations[lang].nav;
+  const path = usePathname();
+  const t = translations[lang];
+  const c = talentCopy[lang].nav;
   const q = langQuery(lang);
   const close = () => setMenuOpen(false);
 
@@ -34,45 +28,54 @@ export default function SiteNav({
     return () => document.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
+  const sides = [
+    {
+      title: c.candidate,
+      links: [
+        { href: `/application${q}`, label: c.app, on: path === "/application" },
+        { href: `/application${q}#filieres`, label: t.nav.findMentor, on: path.startsWith("/mentors") },
+        { href: `/devenir-mentor${q}`, label: t.nav.becomeMentor, on: path === "/devenir-mentor" },
+      ],
+    },
+    {
+      title: c.cabinet,
+      links: [
+        { href: `/talent-acquisition${q}`, label: c.cabinet, short: c.recruit, on: path === "/talent-acquisition" },
+        { href: `/carrieres${q}`, label: c.jobs, on: path === "/carrieres" },
+        { href: `/contact${q}`, label: t.footer.contact, on: path === "/contact" },
+      ],
+    },
+  ];
+
   return (
-    <header style={{ viewTransitionName: "site-nav" }} className={`${styles.header} ${menuOpen ? styles.headerMenuOpen : ""}`}>
-      <nav className={styles.nav} aria-label={nav.menu}>
-        <Link href={`/${q}`} aria-label="Zeeta" className={styles.navBrand}>
-          <img src="/zeeta-wordmark-white.png" alt="Zeeta" className={styles.navLogo} />
-        </Link>
-        <div id="site-menu" className={`${styles.navLinks} ${menuOpen ? styles.navLinksOpen : ""}`}>
-          <Link href={`/${q}#filieres`} onClick={close} className={active === "find" ? styles.navActive : undefined} aria-current={active === "find" ? "page" : undefined}>
-            {nav.findMentor}
-          </Link>
-          <Link href={`/${q}#comment`} onClick={close}>{nav.howItWorks}</Link>
-          <Link href={`/devenir-mentor${q}`} onClick={close} className={active === "become" ? styles.navActive : undefined} aria-current={active === "become" ? "page" : undefined}>
-            {nav.becomeMentor}
-          </Link>
-          <Link href={`/${q}#faq`} onClick={close}>{nav.faq}</Link>
+    <header style={{ viewTransitionName: "site-nav" }} className={styles.header}>
+      <nav className={styles.nav} aria-label={t.nav.menu}>
+        <Link href={`/${q}`} aria-label="Zeeta" className={styles.logo} onClick={close} />
+        <div id="site-menu" className={`${styles.sides} ${menuOpen ? styles.open : ""}`}>
+          {sides.map((side, i) => (
+            <div key={i} className={styles.side}>
+              <p>{side.title}</p>
+              {side.links.map((l) => (
+                <Link key={l.href} href={l.href} onClick={close} aria-current={l.on ? "page" : undefined}>
+                  {menuOpen && "short" in l ? l.short : l.label}
+                </Link>
+              ))}
+            </div>
+          ))}
           <button
             type="button"
-            className={styles.menuCta}
+            className={styles.download}
             onClick={() => {
               close();
               onDownload();
             }}
           >
-            {nav.download}
+            {t.nav.download}
           </button>
         </div>
-        <div className={styles.navActions}>
-          <LangSelect lang={lang} onChange={onLangChange} label={nav.language} />
-          <button type="button" className={styles.navCta} onClick={onDownload}>
-            {nav.download}
-          </button>
-          <button
-            type="button"
-            className={styles.menuToggle}
-            aria-expanded={menuOpen}
-            aria-controls="site-menu"
-            aria-label={nav.menu}
-            onClick={() => setMenuOpen((o) => !o)}
-          >
+        <div className={styles.actions}>
+          <LangSelect lang={lang} onChange={onLangChange} label={t.nav.language} />
+          <button type="button" className={styles.toggle} aria-expanded={menuOpen} aria-controls="site-menu" aria-label={t.nav.menu} onClick={() => setMenuOpen((o) => !o)}>
             <span />
             <span />
           </button>

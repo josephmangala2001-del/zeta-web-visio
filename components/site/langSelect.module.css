@@ -9,18 +9,18 @@
   gap: 6px;
   height: 44px;
   padding: 0 12px;
-  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  border: 1.5px solid var(--line, #f0dedb);
   border-radius: 999px;
   background: transparent;
-  color: #ffffff;
-  font: 600 13px/1 var(--font-mono), monospace;
+  color: #3b0710;
+  font: 600 13px/1 var(--font-body), sans-serif;
   cursor: pointer;
   transition: background 0.15s ease;
 }
 
 .trigger:hover,
 .trigger[aria-expanded="true"] {
-  background: rgba(255, 255, 255, 0.14);
+  background: #fccfcc;
 }
 
 .globe,
@@ -54,7 +54,7 @@
   list-style: none;
   border-radius: 18px;
   background: #ffffff;
-  box-shadow: 0 24px 48px -16px rgba(22, 15, 15, 0.4), 0 0 0 1px rgba(22, 15, 15, 0.06);
+  box-shadow: 0 24px 48px -16px rgba(59, 7, 16, 0.4), 0 0 0 1px rgba(59, 7, 16, 0.06);
   animation: drop 0.16s ease-out both;
 }
 
@@ -68,27 +68,27 @@
   border: none;
   border-radius: 12px;
   background: transparent;
-  color: #160f0f;
+  color: #3b0710;
   font: 600 15px/1.2 var(--font-body), system-ui, sans-serif;
   text-align: start;
   cursor: pointer;
 }
 
 .menu button:hover {
-  background: #fff3f1;
+  background: #fff3f2;
 }
 
 .menu .active {
-  background: #160f0f;
+  background: #3b0710;
   color: #ffffff;
 }
 
 .menu .active:hover {
-  background: #160f0f;
+  background: #3b0710;
 }
 
 .code {
-  font: 500 12px/1 var(--font-mono), monospace;
+  font: 500 12px/1 var(--font-body), sans-serif;
   opacity: 0.55;
 }
 

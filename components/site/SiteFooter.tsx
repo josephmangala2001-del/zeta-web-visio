@@ -2,17 +2,19 @@ import Link from "next/link";
 import styles from "./siteFooter.module.css";
 import { langQuery, type Lang } from "../../app/i18n";
 import { translations } from "../../app/translations";
+import { talentCopy } from "../../app/locales/talent";
 
 /* Footer shared by every page of the site. */
 export default function SiteFooter({ lang }: { lang: Lang }) {
   const t = translations[lang];
+  const c = talentCopy[lang];
   const q = langQuery(lang);
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <div className={styles.brand}>
           <img src="/zeeta-wordmark-white.png" alt="Zeeta" />
-          <p>{t.footer.tagline}</p>
+          <p>{c.footer.tagline}</p>
         </div>
         <nav className={styles.cols} aria-label="Footer">
           <div>
@@ -24,13 +26,16 @@ export default function SiteFooter({ lang }: { lang: Lang }) {
             ))}
           </div>
           <div>
-            <p>{t.footer.product}</p>
-            <Link href={`/${q}#comment`}>{t.nav.howItWorks}</Link>
+            <p>{c.nav.app}</p>
+            <Link href={`/application${q}`}>{c.home.left.cta}</Link>
+            <Link href={`/application${q}#comment`}>{t.nav.howItWorks}</Link>
             <Link href={`/devenir-mentor${q}`}>{t.nav.becomeMentor}</Link>
-            <Link href={`/${q}#faq`}>{t.nav.faq}</Link>
+            <Link href={`/application${q}#faq`}>{t.nav.faq}</Link>
           </div>
           <div>
-            <p>{t.footer.company}</p>
+            <p>{c.nav.cabinet}</p>
+            <Link href={`/talent-acquisition${q}`}>{c.nav.recruit}</Link>
+            <Link href={`/carrieres${q}`}>{c.nav.jobs}</Link>
             <Link href={`/a-propos${q}`}>{t.footer.about}</Link>
             <Link href={`/contact${q}`}>{t.footer.contact}</Link>
           </div>

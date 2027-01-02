@@ -1,0 +1,134 @@
+/* Always drawn on the dark wine ground. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filters button {
+  min-height: 46px;
+  padding: 10px 20px;
+  border: 1.5px solid rgba(252, 207, 204, 0.45);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: 500 16px/1.2 var(--font-body), sans-serif;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.filters button:hover {
+  border-color: #fff;
+}
+
+.filters [aria-pressed="true"] {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ink);
+}
+
+.crowd {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  margin-top: 28px;
+  list-style: none;
+}
+
+.crowd li {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.crowd svg {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+.figure {
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
+}
+
+.crowd span {
+  flex: 1;
+  padding: 14px 6px 0;
+  border-top: 2px solid #fccfcc;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.25;
+  transition: color 0.2s ease;
+}
+
+.out .figure {
+  transform: translateY(56px);
+  opacity: 0.3;
+}
+
+.out span {
+  color: #b98d8d;
+  font-weight: 400;
+}
+
+.hook {
+  max-width: 62ch;
+  margin-top: 32px;
+  font-size: 1.15rem;
+}
+
+.hook strong {
+  display: block;
+  font-weight: 600;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 40px clamp(32px, 6vw, 96px);
+  margin-top: 48px;
+}
+
+.columns h3 {
+  font: 600 1.35rem/1.2 var(--font-display), sans-serif;
+  color: #ff9796;
+}
+
+.columns dl {
+  display: grid;
+  gap: 22px 40px;
+  margin-top: 22px;
+}
+
+.columns > div + div dl {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.columns dt {
+  font-weight: 600;
+}
+
+.columns dd {
+  color: #f0cfcd;
+}
+
+@media (max-width: 760px) {
+  .crowd {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 24px;
+  }
+
+  .crowd span {
+    font-size: 13px;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .columns,
+  .columns > div + div dl {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figure { transition: none; }
+}

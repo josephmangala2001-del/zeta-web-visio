@@ -1,0 +1,300 @@
+{
+  "nav": {
+    "app": "La app",
+    "recruit": "Contratar",
+    "jobs": "Encontrar empleo",
+    "candidate": "Para candidatos",
+    "company": "Para empresas",
+    "cabinet": "Talent acquisition"
+  },
+  "home": {
+    "title": [
+      "La entrevista,",
+      "desde los dos lados de la mesa."
+    ],
+    "lead": "Una app para preparar tus entrevistas con profesionales. Una firma de headhunting en finanzas, tecnología y consultoría.",
+    "left": {
+      "title": "Tienes una entrevista",
+      "text": "Practica por videollamada con profesionales que conocen tu sector.",
+      "cta": "Descubrir la app"
+    },
+    "right": {
+      "title": "Estás contratando",
+      "text": "Vamos a buscar a la persona adecuada, aunque ya tenga trabajo.",
+      "cta": "Encargar una búsqueda"
+    },
+    "sceneAlt": "Una mesa de entrevista: un candidato con la app Zeeta a un lado, un equipo que recibe a una nueva persona al otro",
+    "crowdTitle": [
+      "La persona adecuada",
+      "ya tiene trabajo.",
+      "Vamos a buscarla."
+    ],
+    "crowdText": "Los perfiles más buscados rara vez responden a los anuncios. Están trabajando, a menudo para un competidor, y cambian cuando se les propone el puesto adecuado.",
+    "crowdCta": "Ver lo que hacemos por las empresas",
+    "where": "Y tú, ¿de qué lado estás?",
+    "seats": {
+      "prep": "Preparo una entrevista",
+      "job": "Busco empleo",
+      "recruit": "Busco talento",
+      "mentor": "Quiero ser mentor"
+    }
+  },
+  "crowd": {
+    "title": "Los perfiles que seleccionamos",
+    "filter": "Filtrar los perfiles por especialidad",
+    "all": "Todas las especialidades",
+    "whoFor": "Para quién seleccionamos"
+  },
+  "profiles": {
+    "front": [
+      "Front office",
+      "Traders, estructuradores, analistas y banqueros de inversión."
+    ],
+    "sales": [
+      "Ventas",
+      "Venta a institucionales, a empresas o de software."
+    ],
+    "middle": [
+      "Middle office",
+      "Seguimiento de posiciones, cálculo de resultados, control de operaciones."
+    ],
+    "back": [
+      "Back office",
+      "Liquidación, conciliaciones, gestión administrativa."
+    ],
+    "ba": [
+      "Business analyst",
+      "El vínculo entre el negocio y los equipos técnicos."
+    ],
+    "dev": [
+      "Desarrollador",
+      "Herramientas de trading, aplicaciones de negocio, productos de software."
+    ],
+    "support": [
+      "Soporte IT",
+      "Soporte de aplicaciones, incidencias, asistencia a usuarios."
+    ],
+    "conseil": [
+      "Consultor",
+      "Proyectos de finanzas, organización o sistemas de información."
+    ]
+  },
+  "poles": {
+    "markets": {
+      "name": "Mercados financieros",
+      "summary": "Bancos, brokers y trading de materias primas",
+      "hook": "De la mesa a la liquidación, toda la cadena de una operación.",
+      "intro": "Seleccionamos perfiles para bancos, brokers y empresas de trading de materias primas, del front office al soporte de aplicaciones.",
+      "clients": [
+        [
+          "Bancos",
+          "Salas de mercados, funciones de control y los equipos informáticos que las apoyan."
+        ],
+        [
+          "Brokers",
+          "Intermediarios de renta variable, tipos, divisas o energía."
+        ],
+        [
+          "Trading de materias primas",
+          "Energía, metales y productos agrícolas, del trading a la logística."
+        ]
+      ],
+      "profiles": {
+        "front": "Traders, asistentes de trading, estructuradores.",
+        "sales": "Venta de productos de mercado a institucionales y empresas.",
+        "middle": "Control de posiciones, cálculo de resultados, validación de operaciones.",
+        "back": "Confirmaciones, liquidación, conciliaciones.",
+        "ba": "Proyectos regulatorios, evolución de las herramientas de mercado.",
+        "dev": "Herramientas de valoración, envío de órdenes, flujos de datos de mercado.",
+        "support": "Soporte de aplicaciones junto a los operadores."
+      }
+    },
+    "corporate": {
+      "name": "Corporate finance",
+      "summary": "Boutiques de M&A y bancos de inversión",
+      "hook": "Equipos reducidos, donde cada incorporación cuenta.",
+      "intro": "Seleccionamos perfiles para boutiques de M&A y para los equipos bancarios que asesoran y financian a las empresas.",
+      "clients": [
+        [
+          "Boutiques de M&A",
+          "Asesoramiento en ventas, adquisiciones y captación de fondos."
+        ],
+        [
+          "Bancos",
+          "Equipos de asesoramiento a empresas y de financiación."
+        ]
+      ],
+      "profiles": {
+        "front": "Analistas, associates, vice presidents.",
+        "sales": "Originación y desarrollo de la relación con el cliente.",
+        "middle": "Seguimiento de los expedientes de financiación y de los compromisos.",
+        "back": "Gestión administrativa de créditos y operaciones.",
+        "ba": "Mejora de los procesos y herramientas internos."
+      }
+    },
+    "tech": {
+      "name": "Tecnología",
+      "summary": "Start-ups, empresas de software y fintechs",
+      "hook": "Quienes construyen el producto y quienes lo venden.",
+      "intro": "Seleccionamos perfiles para empresas tecnológicas: desarrollo, análisis de negocio, soporte y ventas.",
+      "clients": [
+        [
+          "Start-ups",
+          "Primeras contrataciones clave y equipos en crecimiento."
+        ],
+        [
+          "Empresas de software",
+          "Equipos de producto, soporte y ventas."
+        ],
+        [
+          "Fintechs",
+          "Perfiles que dominan tanto la tecnología como las finanzas."
+        ]
+      ],
+      "profiles": {
+        "dev": "Back-end, front-end, full-stack.",
+        "ba": "Recogida de necesidades, especificaciones, pruebas de aceptación.",
+        "support": "Asistencia a usuarios, seguimiento y resolución de incidencias.",
+        "sales": "Prospección, venta y seguimiento de cuentas."
+      }
+    },
+    "consulting": {
+      "name": "Consultoría",
+      "summary": "Consultoras de finanzas, organización e IT",
+      "hook": "Consultores creíbles desde la primera reunión con el cliente.",
+      "intro": "Seleccionamos para las consultoras a profesionales que ya conocen el negocio de sus futuros clientes.",
+      "clients": [
+        [
+          "Consultoría financiera",
+          "Proyectos para bancos y actores del mercado."
+        ],
+        [
+          "Consultoría de organización",
+          "Transformación, procesos y dirección de proyectos."
+        ],
+        [
+          "Consultoría IT",
+          "Proyectos de aplicaciones y sistemas de información."
+        ]
+      ],
+      "profiles": {
+        "conseil": "De consultor junior a manager.",
+        "ba": "Definición, análisis y gestión del cambio.",
+        "dev": "Desarrollo en proyectos en casa del cliente.",
+        "sales": "Desarrollo comercial y seguimiento de cuentas."
+      }
+    }
+  },
+  "recruit": {
+    "title": "Busca a alguien que no está buscando",
+    "text": "Contactamos directamente a personas que ya hacen ese trabajo en empresas comparables a la suya.",
+    "cta": "Describir mi necesidad",
+    "methodTitle": "Cómo es una búsqueda",
+    "method": [
+      [
+        "Entender el puesto",
+        "Hablamos con la persona que contrata: el trabajo real, el equipo, el salario y por qué fracasaron las búsquedas anteriores."
+      ],
+      [
+        "Encontrar a las personas adecuadas",
+        "Identificamos quién ocupa este tipo de puesto y en qué empresas."
+      ],
+      [
+        "Contactarlas directamente",
+        "La mayoría tiene trabajo y no responde a los anuncios. Las contactamos una por una."
+      ],
+      [
+        "Presentarle una selección",
+        "Recibe pocos perfiles, cada uno con nuestra opinión argumentada."
+      ],
+      [
+        "Acompañar hasta la incorporación",
+        "Negociación, preaviso, primeros días: seguimos en contacto con ambas partes."
+      ]
+    ],
+    "callTitle": "Lo que le preguntaremos en la primera llamada",
+    "call": [
+      "Qué hará la persona, semana tras semana.",
+      "Qué es imprescindible y qué se puede aprender.",
+      "La horquilla salarial y la parte variable.",
+      "Las empresas que le gustaría que miráramos y las que hay que evitar.",
+      "Quién decide y tras cuántas entrevistas."
+    ],
+    "rulesTitle": "Lo que guía nuestro trabajo",
+    "rules": [
+      [
+        "Conocer los oficios",
+        "El middle office y el back office no hacen el mismo trabajo. Aprendemos el vocabulario de cada puesto antes de llamar a nadie."
+      ],
+      [
+        "Presentar pocos perfiles, pero buenos",
+        "Cada perfil llega con nuestra opinión, puntos débiles incluidos."
+      ],
+      [
+        "Mantener la confidencialidad",
+        "El nombre de un candidato nunca circula sin su consentimiento. El de la empresa tampoco, si así nos lo pide."
+      ],
+      [
+        "Decir las cosas",
+        "Un puesto difícil, un salario demasiado bajo, una negativa: lo decimos, tanto a las empresas como a los candidatos."
+      ]
+    ],
+    "secretTitle": "¿Una contratación confidencial?",
+    "secretText": "Díganoslo desde el primer mensaje: contactaremos a los candidatos sin citar su nombre.",
+    "contact": "Contactar"
+  },
+  "jobs": {
+    "title": "Su próximo puesto, sin poner en riesgo el actual",
+    "text": "Tanto si busca activamente como si solo siente curiosidad, todo empieza con una conversación confidencial.",
+    "cta": "Enviar mi candidatura",
+    "expectTitle": "Lo que puede esperar de nosotros",
+    "expect": [
+      [
+        "Su consentimiento antes de cualquier envío",
+        "Su CV solo llega a una empresa si usted ha dicho que sí, para ese puesto concreto."
+      ],
+      [
+        "El contenido real del puesto",
+        "El equipo, los horarios, el salario y los motivos por los que el puesto está vacante."
+      ],
+      [
+        "Una respuesta",
+        "También cuando es negativa, con el motivo que ha dado la empresa."
+      ]
+    ],
+    "offersTitle": "Ofertas de empleo",
+    "offersEmpty": "No hay ofertas publicadas en este momento. Muchas búsquedas son confidenciales y no aparecen aquí: envíenos su CV para que le tengamos en cuenta.",
+    "faqTitle": "Preguntas frecuentes",
+    "faq": [
+      [
+        "¿Tiene algún coste para los candidatos?",
+        "No. Nos paga la empresa que contrata."
+      ],
+      [
+        "¿Puede enterarse mi empresa?",
+        "Nunca contactamos a su empresa actual sin su consentimiento. Díganos también qué empresas hay que evitar."
+      ],
+      [
+        "Mi perfil no encaja en ninguna categoría, ¿puedo escribirles?",
+        "Sí. Los cambios entre finanzas, tecnología y consultoría son frecuentes, y ahí es justo donde podemos ayudarle."
+      ],
+      [
+        "¿Cómo puedo eliminar mis datos?",
+        "Escríbanos. Los pasos se explican aquí:"
+      ]
+    ],
+    "privacyLink": "política de privacidad",
+    "talkTitle": "¿Está a gusto en su puesto? Hablemos igualmente.",
+    "talkText": "Una conversación no le compromete a nada. Le contamos qué buscan las empresas de su sector y le volvemos a llamar cuando un puesto merezca su atención."
+  },
+  "contact": {
+    "company": "Una empresa que contrata",
+    "companyDesc": "Un puesto por cubrir, una búsqueda confidencial.",
+    "job": "Enviar mi candidatura",
+    "jobDesc": "Tu CV y el puesto que buscas.",
+    "cvNote": "Adjunte su CV antes de enviarlo."
+  },
+  "footer": {
+    "tagline": "La app que te prepara para las entrevistas y la firma que recluta."
+  }
+}

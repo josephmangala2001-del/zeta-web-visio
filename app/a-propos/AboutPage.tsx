@@ -83,7 +83,7 @@ export default function AboutPage({ showcase, initialLang }: { showcase: Showcas
       </section>
 
       <section className={styles.ctas}>
-        <Link href={`/${q}#filieres`} className={styles.ctaCard}>
+        <Link href={`/application${q}#filieres`} className={styles.ctaCard}>
           <h2>{c.candidates.title}</h2>
           <p>{c.candidates.desc}</p>
           <span>

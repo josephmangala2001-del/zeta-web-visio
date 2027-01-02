@@ -374,6 +374,18 @@ export const confidentialite: LegalDoc = {
       blocks: [
         "Nous vous informerons dans l'app de toute modification importante de cette politique avant son entrée en vigueur."
       ]
+    },
+    {
+      id: "recrutement",
+      title: "12. Recrutement (talent acquisition)",
+      blocks: [
+        "Zeeta exerce aussi une activité de recrutement par approche directe (pages « Talent acquisition » et « Trouver un poste » du site). Cette section concerne les candidats et les entreprises en contact avec cette activité ; elle est distincte de l'utilisation de l'application.",
+        "**Données** : les informations que vous nous envoyez (coordonnées, CV, messages) et, dans le cadre de l'approche directe, des informations professionnelles que vous avez rendues publiques.",
+        "**Finalités** : évaluer votre candidature, vous proposer des postes et mener les recherches confiées par nos clients. Ces traitements reposent sur notre intérêt légitime ou sur les démarches engagées à votre demande avant un éventuel contrat.",
+        "**Destinataires** : les personnes chargées du recrutement chez nous et, après votre accord, l'entreprise qui recrute.",
+        "**Durée de conservation** : [durée à confirmer, en général deux ans au plus après le dernier contact].",
+        "Vous disposez des droits décrits à la section 7. Pour les exercer, écrivez à contact@zeeta.fr."
+      ]
     }
   ]
 };

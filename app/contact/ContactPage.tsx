@@ -1,14 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import styles from "./contact.module.css";
 import SiteShell from "../../components/site/SiteShell";
 import { useSiteLang } from "../useSiteLang";
 import { pagesCopy } from "../locales";
+import { talentCopy } from "../locales/talent";
 import { langQuery, type Lang } from "../i18n";
 
 const EMAIL = "contact@zeeta.fr";
+const COMPANY = 3;
+const JOB = 4;
 
 const topicIcons = [
   // candidate: graduation cap
@@ -17,6 +20,10 @@ const topicIcons = [
   "M4 8h16v11H4zM9 8V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M4 13h16",
   // press: megaphone
   "M4 10v4h3l6 4V6L7 10H4zm13-1a4 4 0 0 1 0 6",
+  // company hiring: a person and a plus
+  "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.5 2.500-6 6-6s6 2.500 6 6M18 8v6M15 11h6",
+  // application: a page
+  "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6",
 ];
 
 export default function ContactPage({ initialLang }: { initialLang: Lang }) {
@@ -26,11 +33,21 @@ export default function ContactPage({ initialLang }: { initialLang: Lang }) {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const c = pagesCopy[lang].contact;
+  const extra = talentCopy[lang].contact;
+  const topics = [...c.topics, { title: extra.company, desc: extra.companyDesc }, { title: extra.job, desc: extra.jobDesc }];
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      const wanted = { recrutement: COMPANY, candidature: JOB }[new URLSearchParams(window.location.search).get("sujet") ?? ""];
+      if (wanted !== undefined) setTopic(wanted);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   // No server behind the form: it writes the email in the visitor's own mail app.
   const send = (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = `[Zeeta] ${c.topics[topic].title} — ${name}`;
+    const subject = `[Zeeta] ${topics[topic].title} - ${name}`;
     const body = `${message}\n\n${name}\n${email}`;
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
@@ -48,7 +65,7 @@ export default function ContactPage({ initialLang }: { initialLang: Lang }) {
 
       <section className={styles.body}>
         <div className={styles.topics} role="radiogroup" aria-label={c.topic}>
-          {c.topics.map((t, i) => (
+          {topics.map((t, i) => (
             <button
               key={t.title}
               type="button"
@@ -65,7 +82,7 @@ export default function ContactPage({ initialLang }: { initialLang: Lang }) {
             </button>
           ))}
           <p className={styles.faq}>
-            {c.faqPrompt} <Link href={`/${langQuery(lang)}#faq`}>{c.faqLink}</Link>.
+            {c.faqPrompt} <Link href={`/application${langQuery(lang)}#faq`}>{c.faqLink}</Link>.
           </p>
         </div>
 
@@ -84,7 +101,7 @@ export default function ContactPage({ initialLang }: { initialLang: Lang }) {
           <label>
             <span>{c.topic}</span>
             <select value={topic} onChange={(e) => setTopic(Number(e.target.value))}>
-              {c.topics.map((t, i) => (
+              {topics.map((t, i) => (
                 <option key={t.title} value={i}>
                   {t.title}
                 </option>
@@ -98,7 +115,8 @@ export default function ContactPage({ initialLang }: { initialLang: Lang }) {
           <button type="submit" className={styles.submit}>
             {c.send}
           </button>
-          <p className={styles.note}>{c.sendNote}</p>
+          <p className={styles.note}>{c.sendNote}
+            {topic === JOB && ` ${extra.cvNote}`}</p>
         </form>
       </section>
     </SiteShell>

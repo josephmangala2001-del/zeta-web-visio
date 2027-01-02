@@ -1,17 +1,17 @@
 /* ─── TOKENS ───
    Palette taken from the Zeeta logo: a blush-to-red gradient, white wordmark. */
 .page {
-  --ink: #160f0f;
-  --ink-soft: #5c4a49;
+  --ink: #3b0710;
+  --ink-soft: #6b3d42;
   --line: #f0dedb;
-  --blush: #fff3f1;
+  --blush: #fff3f2;
   --coral: #fcc7c3;
   --salmon: #f98c86;
   --red: #f9403d;
-  --red-text: #c4211e;
+  --red-text: #c9152a;
   --white: #ffffff;
   --live: #12a150;
-  --brand-gradient: linear-gradient(135deg, #fdd3cf 0%, #f9a19b 38%, #f9655f 72%, #f9403d 100%);
+  --brand-gradient: #fccfcc;
 
   --radius-lg: 28px;
   --radius-md: 18px;
@@ -32,15 +32,6 @@
   border-radius: 8px;
 }
 
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
 .arrow {
   width: 1.05em;
   height: 1.05em;
@@ -49,7 +40,6 @@
 }
 
 /* ─── BUTTONS ─── */
-.btnInk,
 .btnGhost,
 .btnInkLarge {
   display: inline-flex;
@@ -60,17 +50,6 @@
   cursor: pointer;
   white-space: nowrap;
   transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
-}
-
-.btnInk {
-  padding: 12px 20px;
-  background: var(--ink);
-  color: var(--white);
-  border: 2px solid var(--ink);
-}
-
-.btnInk:hover {
-  background: #3a2a29;
 }
 
 .btnGhost {
@@ -99,134 +78,6 @@
   transform: translateX(4px);
 }
 
-/* ─── NAV ───
-   Transparent bar with a white outline, floating over the gradient hero. */
-.header {
-  position: fixed;
-  top: 14px;
-  left: 0;
-  right: 0;
-  z-index: 40;
-  padding: 0 var(--gutter);
-  pointer-events: none;
-}
-
-.nav {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 10px 10px 10px 24px;
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  border: 1.5px solid rgba(255, 255, 255, 0.9);
-  border-radius: 999px;
-  background: transparent;
-  pointer-events: auto;
-  transition: background 0.25s ease, border-color 0.25s ease;
-}
-
-/* Past the hero, a dark glass keeps the white logo and links readable on white sections. */
-.headerScrolled .nav {
-  background: rgba(22, 15, 15, 0.72);
-  backdrop-filter: blur(14px);
-  border-color: rgba(255, 255, 255, 0.35);
-}
-
-.nav:focus-within :focus-visible {
-  outline-color: var(--white);
-}
-
-.navBrand {
-  display: flex;
-  flex: none;
-}
-
-.navLogo {
-  height: 28px;
-  width: auto;
-}
-
-.navLinks {
-  display: flex;
-  gap: 28px;
-  flex: 1;
-}
-
-.navLinks a {
-  color: var(--white);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 15px;
-  padding: 6px 0;
-  white-space: nowrap;
-  border-bottom: 2px solid transparent;
-}
-
-.navLinks a:hover {
-  border-bottom-color: var(--white);
-}
-
-.navActions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-left: auto;
-}
-
-.navCta {
-  display: inline-flex;
-  align-items: center;
-  padding: 12px 20px;
-  border-radius: 999px;
-  border: 1.5px solid var(--white);
-  background: var(--white);
-  color: var(--ink);
-  font: 600 15px/1 var(--font-body), sans-serif;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-.navCta:hover {
-  background: transparent;
-  color: var(--white);
-}
-
-.menuToggle {
-  display: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  border: 1.5px solid var(--white);
-  background: transparent;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  cursor: pointer;
-}
-
-.menuToggle span {
-  width: 16px;
-  height: 2px;
-  background: var(--white);
-  border-radius: 2px;
-  transition: transform 0.2s ease;
-}
-
-/* The two bars cross into a close mark while the menu is open. */
-.menuToggle[aria-expanded="true"] span:first-child {
-  transform: translateY(3.5px) rotate(45deg);
-}
-
-.menuToggle[aria-expanded="true"] span:last-child {
-  transform: translateY(-3.5px) rotate(-45deg);
-}
-
-.menuCta {
-  display: none;
-}
-
 /* ─── HERO ─── */
 .hero {
   background: var(--brand-gradient);
@@ -236,7 +87,7 @@
 .heroInner {
   max-width: var(--max);
   margin: 0 auto;
-  padding: calc(110px + clamp(16px, 4vw, 56px)) var(--gutter) clamp(56px, 8vw, 112px);
+  padding: calc(40px + clamp(16px, 4vw, 56px)) var(--gutter) clamp(56px, 8vw, 112px);
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: clamp(32px, 5vw, 72px);
@@ -245,7 +96,7 @@
 
 .heroTitle {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 600;
   font-size: clamp(2.5rem, 5.6vw, 4.6rem);
   line-height: 0.94;
   letter-spacing: -0.045em;
@@ -550,7 +401,7 @@
 
 .h2 {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(2.1rem, 4.6vw, 3.6rem);
   line-height: 1;
   letter-spacing: -0.035em;
@@ -708,7 +559,7 @@
 
 .catalogTitle {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 1.6rem;
   line-height: 1.1;
   letter-spacing: -0.025em;
@@ -743,7 +594,7 @@
   margin-inline: auto;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: 0 30px 80px -40px rgba(22, 15, 15, 0.45);
+  box-shadow: 0 30px 80px -40px rgba(59, 7, 16, 0.45);
 }
 
 .video {
@@ -780,7 +631,7 @@
 }
 
 .stepIndex {
-  font: 500 13px/1 var(--font-mono), monospace;
+  font: 500 13px/1 var(--font-body), sans-serif;
   color: var(--red-text);
   margin-bottom: 10px;
 }
@@ -1223,7 +1074,7 @@
 
 .mentorTitle {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 600;
   font-size: clamp(2.3rem, 5vw, 4rem);
   line-height: 0.98;
   letter-spacing: -0.04em;
@@ -1258,7 +1109,7 @@
   border-radius: 34px;
   padding: 7px;
   background: var(--ink);
-  box-shadow: 0 24px 48px -20px rgba(22, 15, 15, 0.45);
+  box-shadow: 0 24px 48px -20px rgba(59, 7, 16, 0.45);
 }
 
 .phone img {
@@ -1289,7 +1140,7 @@
 .mentorPhones .phone:nth-child(2) {
   z-index: 1;
   transform: scale(1.12);
-  box-shadow: 0 36px 70px -24px rgba(22, 15, 15, 0.6);
+  box-shadow: 0 36px 70px -24px rgba(59, 7, 16, 0.6);
 }
 
 .mentorPhones .phone:nth-child(3) {
@@ -1469,87 +1320,6 @@
   color: var(--ink-soft);
 }
 
-/* ─── MODALS ─── */
-.overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  background: rgba(22, 15, 15, 0.55);
-  backdrop-filter: blur(4px);
-  animation: fade 0.2s ease-out both;
-}
-
-.modal {
-  position: relative;
-  width: 100%;
-  max-width: 440px;
-  max-height: calc(100vh - 32px);
-  overflow-y: auto;
-  padding: 40px 32px 32px;
-  border-radius: var(--radius-lg);
-  background: var(--white);
-  text-align: center;
-  animation: rise 0.25s ease-out both;
-}
-
-.modalClose {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: none;
-  background: var(--blush);
-  color: var(--ink);
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.modalTitle {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.9rem;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-
-.modalSub {
-  margin-top: 8px;
-  color: var(--ink-soft);
-}
-
-.qrGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-top: 28px;
-}
-
-.qrItem {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 16px;
-  border-radius: var(--radius-md);
-  background: var(--blush);
-}
-
-.qrItem img:first-child {
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-}
-
-.qrBadge {
-  height: 36px;
-  width: auto;
-}
-
 /* ─── MOTION ─── */
 @keyframes fade {
   from { opacity: 0; }
@@ -1565,53 +1335,6 @@
   .page *::after {
     animation: none !important;
     transition: none !important;
-  }
-}
-
-/* ─── RESPONSIVE ─── */
-@media (max-width: 1140px) {
-  .nav {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .navLinks {
-    display: none;
-    order: 3;
-    flex-basis: 100%;
-    flex-direction: column;
-    gap: 0;
-    padding: 8px 0 4px;
-  }
-  .navLinksOpen {
-    display: flex;
-  }
-  /* Open menu: the pill unfolds into a solid ink panel, links set in the display face. */
-  .navLinks a {
-    padding: 16px 2px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.6rem;
-    line-height: 1.1;
-    letter-spacing: -0.025em;
-    white-space: normal;
-  }
-  .navLinks a:hover {
-    border-bottom-color: rgba(255, 255, 255, 0.16);
-    color: var(--coral);
-  }
-  .headerMenuOpen .nav,
-  .headerScrolled.headerMenuOpen .nav {
-    border-radius: 28px;
-    padding-right: 14px;
-    background: var(--ink);
-    border-color: var(--ink);
-    backdrop-filter: none;
-    box-shadow: 0 30px 60px -20px rgba(22, 15, 15, 0.55);
-    transition: none;
-  }
-  .menuToggle {
-    display: flex;
   }
 }
 
@@ -1675,30 +1398,10 @@
   .page {
     font-size: 16px;
   }
-  .navActions .navCta {
-    display: none;
-  }
-  .nav {
-    padding: 8px 8px 8px 18px;
-  }
-  .navLogo {
-    height: 24px;
-  }
-  .menuCta {
-    display: block;
-    margin-top: 20px;
-    padding: 18px;
-    border: none;
-    border-radius: 16px;
-    background: var(--white);
-    color: var(--ink);
-    font: 700 17px/1 var(--font-body), sans-serif;
-    cursor: pointer;
-  }
 
   /* Hero: shorter top space under the bar, smaller phones so the finder and the app fit in about one screen and a half. */
   .heroInner {
-    padding-top: 108px;
+    padding-top: 36px;
     padding-bottom: 0;
     gap: 40px;
   }
@@ -1846,15 +1549,6 @@
   }
   .faqA p {
     padding-right: 0;
-  }
-  .modal {
-    padding: 36px 20px 24px;
-  }
-  .qrGrid {
-    gap: 10px;
-  }
-  .qrItem {
-    padding: 12px;
   }
   .phone {
     border-radius: 26px;

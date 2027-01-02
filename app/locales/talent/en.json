@@ -1,0 +1,300 @@
+{
+  "nav": {
+    "app": "The app",
+    "recruit": "Hire",
+    "jobs": "Find a job",
+    "candidate": "For candidates",
+    "company": "For companies",
+    "cabinet": "Talent acquisition"
+  },
+  "home": {
+    "title": [
+      "The interview,",
+      "from both sides of the table."
+    ],
+    "lead": "An app to prepare your interviews with professionals. A headhunting firm in finance, tech and consulting.",
+    "left": {
+      "title": "You have an interview",
+      "text": "Practise over video with professionals who know your field.",
+      "cta": "See the app"
+    },
+    "right": {
+      "title": "You are hiring",
+      "text": "We go and find the right person, even if they already have a job.",
+      "cta": "Start a search"
+    },
+    "sceneAlt": "An interview table: a candidate with the Zeeta app on one side, a team welcoming a new person on the other",
+    "crowdTitle": [
+      "The right person",
+      "already has a job.",
+      "We go and get them."
+    ],
+    "crowdText": "The most sought-after people rarely answer job ads. They are working, often for a competitor, and they move when someone offers them the right job.",
+    "crowdCta": "See what we do for employers",
+    "where": "Which side are you on?",
+    "seats": {
+      "prep": "I’m preparing an interview",
+      "job": "I’m looking for a job",
+      "recruit": "I’m hiring",
+      "mentor": "I want to become a mentor"
+    }
+  },
+  "crowd": {
+    "title": "The people we recruit",
+    "filter": "Filter profiles by area",
+    "all": "All areas",
+    "whoFor": "Who we recruit for"
+  },
+  "profiles": {
+    "front": [
+      "Front office",
+      "Traders, structurers, analysts and investment bankers."
+    ],
+    "sales": [
+      "Sales",
+      "Selling to institutions, to companies, or selling software."
+    ],
+    "middle": [
+      "Middle office",
+      "Position monitoring, P&L, trade control."
+    ],
+    "back": [
+      "Back office",
+      "Settlement, reconciliations, administration."
+    ],
+    "ba": [
+      "Business analyst",
+      "The link between the business and the technical teams."
+    ],
+    "dev": [
+      "Developer",
+      "Trading tools, business applications, software products."
+    ],
+    "support": [
+      "IT support",
+      "Application support, incidents, user assistance."
+    ],
+    "conseil": [
+      "Consultant",
+      "Finance, organisation and information systems projects."
+    ]
+  },
+  "poles": {
+    "markets": {
+      "name": "Capital markets",
+      "summary": "Banks, brokers and commodity trading houses",
+      "hook": "From the desk to settlement, the full life of a trade.",
+      "intro": "We recruit for banks, brokers and commodity trading houses, from front office to application support.",
+      "clients": [
+        [
+          "Banks",
+          "Trading floors, control functions and the IT teams that serve them."
+        ],
+        [
+          "Brokers",
+          "Equity, rates, FX and energy brokers."
+        ],
+        [
+          "Commodity trading houses",
+          "Energy, metals and agricultural products, from trading to logistics."
+        ]
+      ],
+      "profiles": {
+        "front": "Traders, trading assistants, structurers.",
+        "sales": "Selling market products to institutions and companies.",
+        "middle": "Position control, P&L calculation, trade validation.",
+        "back": "Confirmations, settlement, reconciliations.",
+        "ba": "Regulatory projects, changes to market systems.",
+        "dev": "Pricing tools, order routing, market data feeds.",
+        "support": "Application support right alongside the traders."
+      }
+    },
+    "corporate": {
+      "name": "Corporate finance",
+      "summary": "M&A boutiques and investment banks",
+      "hook": "Small teams, where every hire counts.",
+      "intro": "We recruit for M&A boutiques and the bank teams that advise and finance companies.",
+      "clients": [
+        [
+          "M&A boutiques",
+          "Advice on disposals, acquisitions and fundraising."
+        ],
+        [
+          "Banks",
+          "Corporate advisory and financing teams."
+        ]
+      ],
+      "profiles": {
+        "front": "Analysts, associates, vice presidents.",
+        "sales": "Origination and client relationship development.",
+        "middle": "Monitoring of financing files and commitments.",
+        "back": "Loan and transaction administration.",
+        "ba": "Improvement of internal processes and tools."
+      }
+    },
+    "tech": {
+      "name": "Tech",
+      "summary": "Start-ups, software companies and fintechs",
+      "hook": "The people who build the product, and the people who sell it.",
+      "intro": "We recruit for tech companies: development, business analysis, support and sales.",
+      "clients": [
+        [
+          "Start-ups",
+          "First key hires and growing teams."
+        ],
+        [
+          "Software companies",
+          "Product, support and sales teams."
+        ],
+        [
+          "Fintechs",
+          "People as comfortable with technology as with finance."
+        ]
+      ],
+      "profiles": {
+        "dev": "Back end, front end, full stack.",
+        "ba": "Requirements gathering, specifications, acceptance testing.",
+        "support": "User assistance, incident tracking and resolution.",
+        "sales": "Prospecting, sales and account management."
+      }
+    },
+    "consulting": {
+      "name": "Consulting",
+      "summary": "Finance, organisation and IT consulting firms",
+      "hook": "Consultants who are credible from the first client meeting.",
+      "intro": "We recruit consultants for consulting firms who already know their future clients’ business.",
+      "clients": [
+        [
+          "Finance consulting",
+          "Projects for banks and market participants."
+        ],
+        [
+          "Organisation consulting",
+          "Transformation, processes and project management."
+        ],
+        [
+          "IT consulting",
+          "Application projects and information systems."
+        ]
+      ],
+      "profiles": {
+        "conseil": "From junior consultant to manager.",
+        "ba": "Scoping, analysis and change management.",
+        "dev": "Development on client projects.",
+        "sales": "Business development and account management."
+      }
+    }
+  },
+  "recruit": {
+    "title": "You’re looking for someone who isn’t looking",
+    "text": "We directly approach people who already do the job, in companies comparable to yours.",
+    "cta": "Describe my needs",
+    "methodTitle": "How a search works",
+    "method": [
+      [
+        "Understand the job",
+        "We talk to the person who is hiring about the actual work, the team, the salary, and why previous searches failed."
+      ],
+      [
+        "Find the right people",
+        "We identify who does this kind of job, and at which companies."
+      ],
+      [
+        "Approach them directly",
+        "Most of them have a job and don’t answer ads. We contact them one by one."
+      ],
+      [
+        "Present a shortlist",
+        "You receive a small number of profiles, each with our reasoned opinion."
+      ],
+      [
+        "Stay until they start",
+        "Negotiation, notice period, first days: we stay in touch with both sides."
+      ]
+    ],
+    "callTitle": "What we’ll ask you on the first call",
+    "call": [
+      "What the person will do, week after week.",
+      "What is essential, and what can be learned.",
+      "The salary range and the variable part.",
+      "The companies you would like us to look at, and those to avoid.",
+      "Who decides, and after how many interviews."
+    ],
+    "rulesTitle": "What guides our work",
+    "rules": [
+      [
+        "Know the jobs",
+        "Middle office and back office are not the same work. We learn the vocabulary of each job before we call anyone."
+      ],
+      [
+        "Present few people, and the right ones",
+        "Every profile comes with our opinion, weak points included."
+      ],
+      [
+        "Stay confidential",
+        "A candidate’s name is never shared without their consent. Nor is the company’s, if it asks us not to."
+      ],
+      [
+        "Say things plainly",
+        "A difficult job, a salary that is too low, a rejection: we say so, to companies and candidates alike."
+      ]
+    ],
+    "secretTitle": "A confidential hire?",
+    "secretText": "Tell us in your first message: we will approach candidates without naming you.",
+    "contact": "Contact us"
+  },
+  "jobs": {
+    "title": "Your next job, without putting the current one at risk",
+    "text": "Whether you are actively looking or simply curious, it all starts with a confidential conversation.",
+    "cta": "Send my application",
+    "expectTitle": "What you can expect from us",
+    "expect": [
+      [
+        "Your consent before we send anything",
+        "Your CV only goes to a company if you have said yes, for that specific job."
+      ],
+      [
+        "What the job really involves",
+        "The team, the hours, the salary, and why the position is open."
+      ],
+      [
+        "An answer",
+        "Even when it’s a no, with the reason given by the company."
+      ]
+    ],
+    "offersTitle": "Job openings",
+    "offersEmpty": "No openings are published right now. Many searches are confidential and don’t appear here: send us your CV so that we can keep you in mind.",
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      [
+        "Do candidates have to pay?",
+        "No. We are paid by the company that is hiring."
+      ],
+      [
+        "Could my employer find out?",
+        "We never contact your current employer without your consent. Also tell us which companies to avoid."
+      ],
+      [
+        "My profile doesn’t fit any category. Can I write to you?",
+        "Yes. Moves between finance, tech and consulting are common, and that is exactly where we can help."
+      ],
+      [
+        "How do I have my data deleted?",
+        "Write to us. The steps are explained here:"
+      ]
+    ],
+    "privacyLink": "privacy policy",
+    "talkTitle": "Happy in your job? Let’s talk anyway.",
+    "talkText": "A conversation commits you to nothing. We tell you what companies in your sector are looking for, and call you back when a job deserves your attention."
+  },
+  "contact": {
+    "company": "A company that is hiring",
+    "companyDesc": "A role to fill, a confidential search.",
+    "job": "Send my application",
+    "jobDesc": "Your CV and the job you are looking for.",
+    "cvNote": "Attach your CV before sending it."
+  },
+  "footer": {
+    "tagline": "The app that prepares you for interviews, and the firm that recruits."
+  }
+}

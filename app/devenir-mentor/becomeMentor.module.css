@@ -1,15 +1,15 @@
 /* ─── TOKENS ─── same palette as the landing page */
 .page {
-  --ink: #160f0f;
-  --ink-soft: #5c4a49;
+  --ink: #3b0710;
+  --ink-soft: #6b3d42;
   --line: #f0dedb;
   --line-soft: #eceef1;
-  --blush: #fff3f1;
+  --blush: #fff3f2;
   --red: #f9403d;
-  --red-text: #c4211e;
+  --red-text: #c9152a;
   --verified: #1d9bf0;
   --white: #ffffff;
-  --brand-gradient: linear-gradient(135deg, #fdd3cf 0%, #f9a19b 38%, #f9655f 72%, #f9403d 100%);
+  --brand-gradient: #fccfcc;
 
   --radius-lg: 28px;
   --radius-md: 18px;
@@ -39,7 +39,7 @@
 
 .h1 {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(2.3rem, 4.8vw, 3.9rem);
   line-height: 1.02;
   letter-spacing: -0.035em;
@@ -47,7 +47,7 @@
 
 .h2 {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(2rem, 3.8vw, 3rem);
   line-height: 1.04;
   letter-spacing: -0.035em;
@@ -55,7 +55,7 @@
 
 .h3 {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 1.65rem;
   line-height: 1.1;
   letter-spacing: -0.025em;
@@ -165,7 +165,7 @@
   place-items: center;
   border-radius: 12px;
   background: var(--blush);
-  font: 700 18px/1 var(--font-mono), monospace;
+  font: 700 18px/1 var(--font-body), sans-serif;
 }
 
 .stepNumActive {
@@ -219,7 +219,7 @@
 }
 
 .stackFront {
-  box-shadow: 0 30px 60px -30px rgba(22, 15, 15, 0.55);
+  box-shadow: 0 30px 60px -30px rgba(59, 7, 16, 0.55);
 }
 
 .heroBadge {
@@ -233,7 +233,7 @@
   padding: 12px 18px 12px 12px;
   border-radius: 18px;
   background: var(--white);
-  box-shadow: 0 18px 40px -18px rgba(22, 15, 15, 0.45);
+  box-shadow: 0 18px 40px -18px rgba(59, 7, 16, 0.45);
   font-size: 13px;
   color: var(--ink-soft);
   line-height: 1.35;
@@ -271,7 +271,7 @@
   padding: 12px 18px;
   border: 1.5px solid rgba(255, 255, 255, 0.45);
   border-radius: 18px;
-  background: rgba(22, 15, 15, 0.45);
+  background: rgba(59, 7, 16, 0.45);
   backdrop-filter: blur(10px);
   color: var(--white);
   line-height: 1.15;
@@ -370,7 +370,7 @@
   border-radius: 34px;
   padding: 7px;
   background: var(--ink);
-  box-shadow: 0 24px 48px -20px rgba(22, 15, 15, 0.45);
+  box-shadow: 0 24px 48px -20px rgba(59, 7, 16, 0.45);
 }
 
 .phone img {
@@ -435,7 +435,7 @@
 
 .quote blockquote {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(1.7rem, 3.2vw, 2.6rem);
   line-height: 1.12;
   letter-spacing: -0.03em;
@@ -555,13 +555,13 @@
   gap: 32px;
   border-radius: var(--radius-lg);
   /* Deeper end of the brand gradient so white text keeps its contrast. */
-  background: linear-gradient(135deg, #f9655f 0%, #f9403d 50%, #c4211e 100%);
+  background: linear-gradient(135deg, #f9655f 0%, #f9403d 50%, #c9152a 100%);
   color: var(--white);
 }
 
 .bannerTitle {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(1.9rem, 3.6vw, 2.9rem);
   line-height: 1.04;
   letter-spacing: -0.035em;
@@ -582,7 +582,7 @@
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgba(22, 15, 15, 0.55);
+  background: rgba(59, 7, 16, 0.55);
   backdrop-filter: blur(4px);
   animation: fade 0.2s ease-out both;
 }
@@ -616,7 +616,7 @@
 
 .modalTitle {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 1.8rem;
   letter-spacing: -0.03em;
   line-height: 1.1;

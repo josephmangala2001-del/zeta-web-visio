@@ -1,6 +1,6 @@
 .h1 {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(2.4rem, 5.4vw, 4.4rem);
   line-height: 1;
   letter-spacing: -0.04em;
@@ -9,7 +9,7 @@
 
 .h2 {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(1.9rem, 3.6vw, 2.8rem);
   line-height: 1.05;
   letter-spacing: -0.035em;
@@ -64,7 +64,7 @@
   border-radius: 50%;
   overflow: hidden;
   border: 3px solid var(--white);
-  box-shadow: 0 6px 16px -8px rgba(22, 15, 15, 0.5);
+  box-shadow: 0 6px 16px -8px rgba(59, 7, 16, 0.5);
 }
 
 .faces li + li {
@@ -95,7 +95,7 @@
   padding: 28px;
   border-radius: var(--radius-lg);
   /* Deeper end of the brand gradient so the white figures keep their contrast. */
-  background: linear-gradient(135deg, #f9655f 0%, #f9403d 50%, #c4211e 100%);
+  background: linear-gradient(135deg, #f9655f 0%, #f9403d 50%, #c9152a 100%);
   color: var(--white);
 }
 
@@ -110,7 +110,7 @@
 
 .stats strong {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(2rem, 4vw, 3rem);
   line-height: 1;
   letter-spacing: -0.03em;
@@ -174,12 +174,12 @@
   border-radius: 12px;
   background: var(--ink);
   color: var(--white);
-  font: 700 16px/1 var(--font-mono), monospace;
+  font: 700 16px/1 var(--font-body), sans-serif;
 }
 
 .values h3 {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 1.35rem;
   letter-spacing: -0.02em;
 }
@@ -223,7 +223,7 @@
 
 .ctaCard h2 {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 1.8rem;
   line-height: 1.1;
   letter-spacing: -0.03em;

@@ -6,7 +6,7 @@
 
 .h1 {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(2.3rem, 5vw, 3.8rem);
   line-height: 1.02;
   letter-spacing: -0.035em;
@@ -100,7 +100,7 @@
 
 .section h2 {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 1.5rem;
   line-height: 1.15;
   letter-spacing: -0.02em;

@@ -1,0 +1,228 @@
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.hero h1,
+.app h2,
+.cabinet h2,
+.where h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.app h2,
+.cabinet h2,
+.where h2 {
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  line-height: 1.06;
+}
+
+/* ─── THE TABLE ─── */
+.heroText {
+  padding: clamp(24px, 2.6vw, 40px) var(--gutter) clamp(24px, 2.4vw, 36px);
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.35rem, 5.4vw, 5.2rem);
+  line-height: 1;
+}
+
+.hero h1 span {
+  display: block;
+}
+
+.heroText p {
+  max-width: 62ch;
+  margin: 20px auto 0;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  text-wrap: balance;
+}
+
+.room {
+  padding-top: 20px;
+  background: linear-gradient(90deg, var(--rose) 50%, var(--wine-red) 50%);
+}
+
+.table {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1360px;
+  margin: 0 auto;
+  width: calc(100% - 2 * var(--gutter));
+  border-radius: 18px;
+  background: #fff;
+}
+
+.place {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 28px;
+  align-items: center;
+  padding: 26px clamp(20px, 3vw, 44px);
+}
+
+.place h2 {
+  font: 600 1.5rem/1.2 var(--font-display), sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.place p {
+  max-width: 40ch;
+}
+
+.button,
+.buttonLight {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button {
+  grid-area: 1 / 2 / 3 / 3;
+}
+
+.button:hover {
+  background: var(--red-text);
+}
+
+.buttonLight {
+  margin-top: 44px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.buttonLight:hover {
+  background: var(--rose);
+}
+
+.legs {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: 1360px;
+  height: 56px;
+  margin: 0 auto;
+  background:
+    linear-gradient(#fff, #fff) 7% 0 / 22px 100% no-repeat,
+    linear-gradient(#fff, #fff) 93% 0 / 22px 100% no-repeat;
+}
+
+/* ─── THE TWO SIDES ─── */
+.app {
+  padding-block: clamp(72px, 9vw, 128px);
+}
+
+.cabinet {
+  padding-block: clamp(72px, 9vw, 128px);
+  background: var(--ink);
+  color: #fff;
+}
+
+.cabinet :focus-visible {
+  outline-color: #fff;
+}
+
+.cabinetHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 24px clamp(32px, 6vw, 88px);
+  align-items: end;
+  margin-bottom: 44px;
+}
+
+.cabinetHead h2 span {
+  display: block;
+}
+
+.cabinetHead p {
+  font-size: 1.1rem;
+  color: #f5dad8;
+}
+
+/* ─── FOUR SEATS ─── */
+.where {
+  padding-block: clamp(72px, 9vw, 128px);
+}
+
+.where ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 40px;
+  list-style: none;
+}
+
+.where a {
+  display: block;
+  height: 100%;
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: 18px;
+  background: var(--rose);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Same colours as the room: the app on rose, the headhunting firm on red. */
+.where li:nth-child(n + 3) a {
+  background: var(--wine-red);
+  color: #fff;
+}
+
+.where strong {
+  display: block;
+  font: 600 clamp(1.35rem, 2.3vw, 1.9rem) / 1.15 var(--font-display), sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.where span {
+  display: block;
+  max-width: 46ch;
+  margin-top: 10px;
+}
+
+.where a:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+@media (max-width: 1000px) {
+  .place {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+
+  .button {
+    grid-area: auto;
+    justify-self: start;
+    margin-top: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .table,
+  .cabinetHead,
+  .where ul {
+    grid-template-columns: 1fr;
+  }
+
+  .place + .place {
+    border-top: 2px solid var(--rose);
+  }
+
+  .button {
+    justify-self: stretch;
+  }
+}

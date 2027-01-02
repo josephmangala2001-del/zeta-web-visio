@@ -6,7 +6,7 @@
 
 .h1 {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(2.4rem, 5.4vw, 4.2rem);
   line-height: 1;
   letter-spacing: -0.04em;
@@ -26,7 +26,7 @@
   padding: 16px 24px;
   border-radius: var(--radius-md);
   background: var(--brand-gradient);
-  color: var(--white);
+  color: var(--ink);
   text-decoration: none;
   transition: transform 0.15s ease;
 }
@@ -137,7 +137,7 @@
 
 .form h2 {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 1.6rem;
   letter-spacing: -0.02em;
 }

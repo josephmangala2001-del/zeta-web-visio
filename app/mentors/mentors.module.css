@@ -2,19 +2,19 @@
    Same palette as the landing page; card details (grey tags, blue badge, logo rows)
    follow the coach cards of the Zeeta mobile app. */
 .page {
-  --ink: #160f0f;
-  --ink-soft: #5c4a49;
+  --ink: #3b0710;
+  --ink-soft: #6b3d42;
   --muted: #8a8f98;
   --line: #f0dedb;
   --line-soft: #eceef1;
   --chip: #f2f3f5;
-  --blush: #fff3f1;
+  --blush: #fff3f2;
   --red: #f9403d;
-  --red-text: #c4211e;
+  --red-text: #c9152a;
   --verified: #1d9bf0;
   --star: #f5a623;
   --white: #ffffff;
-  --brand-gradient: linear-gradient(135deg, #fdd3cf 0%, #f9a19b 38%, #f9655f 72%, #f9403d 100%);
+  --brand-gradient: #fccfcc;
 
   --radius-lg: 28px;
   --radius-md: 18px;
@@ -78,7 +78,7 @@
 .h1 {
   margin-top: 18px;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(2rem, 4.4vw, 3.2rem);
   line-height: 1.02;
   letter-spacing: -0.035em;
@@ -86,7 +86,7 @@
 
 .h1 span {
   /* Darker end of the brand gradient so the text stays readable on white. */
-  background: linear-gradient(120deg, #f9655f 0%, #f9403d 45%, #c4211e 100%);
+  background: linear-gradient(120deg, #f9655f 0%, #f9403d 45%, #c9152a 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -259,13 +259,13 @@
   border: 1.5px solid var(--line-soft);
   border-radius: 24px;
   background: var(--white);
-  box-shadow: 0 1px 2px rgba(22, 15, 15, 0.04);
+  box-shadow: 0 1px 2px rgba(59, 7, 16, 0.04);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card:hover {
   border-color: var(--ink);
-  box-shadow: 0 14px 34px -18px rgba(22, 15, 15, 0.28);
+  box-shadow: 0 14px 34px -18px rgba(59, 7, 16, 0.28);
 }
 
 .photo {
@@ -296,7 +296,7 @@
   align-items: center;
   gap: 8px;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 1.5rem;
   line-height: 1.15;
   letter-spacing: -0.025em;
@@ -447,7 +447,7 @@
   align-items: baseline;
   gap: 6px;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 2rem;
   letter-spacing: -0.03em;
   line-height: 1;
@@ -476,7 +476,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 1.05rem;
 }
 
@@ -661,7 +661,7 @@
   border-radius: 12px;
   background: var(--white);
   color: var(--ink);
-  font: 700 14px var(--font-mono), monospace;
+  font: 700 14px var(--font-body), sans-serif;
   cursor: pointer;
 }
 
@@ -696,7 +696,7 @@
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgba(22, 15, 15, 0.55);
+  background: rgba(59, 7, 16, 0.55);
   backdrop-filter: blur(4px);
   animation: fade 0.2s ease-out both;
 }
@@ -739,7 +739,7 @@
 
 .modalTitle {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 1.7rem;
   letter-spacing: -0.03em;
   line-height: 1.1;

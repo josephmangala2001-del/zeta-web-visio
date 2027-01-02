@@ -1,198 +1,189 @@
-/* Floating dark-glass pill, same as the landing page nav once scrolled past its hero.
-   Shared by the inner pages (mentor list, become a mentor). */
 .header {
   position: sticky;
-  top: 14px;
+  top: 0;
   z-index: 40;
-  margin-top: 14px;
-  padding: 0 var(--gutter);
-  pointer-events: none;
+  background: #fff;
 }
 
 .nav {
-  max-width: 1240px;
+  position: relative;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 10px 10px 10px 24px;
-  display: flex;
+  height: 76px;
+  padding-inline: var(--gutter);
+}
+
+/* The wordmark is a white PNG: used as a mask so it takes the brand red. */
+.logo {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 114px;
+  height: 35px;
+  transform: translateX(-50%);
+  background: var(--wine-red);
+  mask: url("/zeeta-wordmark-white.png") center / contain no-repeat;
+}
+
+.sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 200px;
   align-items: center;
-  gap: 32px;
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  border-radius: 999px;
-  background: rgba(22, 15, 15, 0.72);
-  backdrop-filter: blur(14px);
-  pointer-events: auto;
+  height: 100%;
 }
 
-.nav :focus-visible {
-  outline-color: #ffffff;
-}
-
-.navBrand {
+.side {
   display: flex;
-  flex: none;
+  gap: clamp(16px, 2vw, 30px);
 }
 
-.navLogo {
-  display: block;
-  height: 28px;
-  width: auto;
+.side + .side {
+  justify-content: flex-end;
+  padding-inline-end: 112px;
 }
 
-.navLinks {
-  display: flex;
-  gap: 28px;
-  flex: 1;
+.side p,
+.download,
+.toggle {
+  display: none;
 }
 
-.navLinks a {
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 15px;
-  padding: 6px 0;
-  white-space: nowrap;
+.side a {
+  padding: 8px 0;
   border-bottom: 2px solid transparent;
-}
-
-.navLinks a:hover,
-.navLinks .navActive {
-  border-bottom-color: #ffffff;
-}
-
-.navActions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-left: auto;
-}
-
-.navCta {
-  display: inline-flex;
-  align-items: center;
-  padding: 12px 20px;
-  border-radius: 999px;
-  border: 1.5px solid #ffffff;
-  background: #ffffff;
-  color: #160f0f;
-  font: 600 15px/1 var(--font-body), sans-serif;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
   white-space: nowrap;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
 }
 
-.navCta:hover {
-  background: transparent;
-  color: #ffffff;
+.side a:hover,
+.side [aria-current] {
+  border-color: var(--wine-red);
 }
 
-.menuToggle {
-  display: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  border: 1.5px solid #ffffff;
-  background: transparent;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  cursor: pointer;
+.actions {
+  position: absolute;
+  top: 16px;
+  inset-inline-end: var(--gutter);
+  display: flex;
+  gap: 8px;
 }
 
-.menuToggle span {
-  width: 16px;
-  height: 2px;
-  background: #ffffff;
-  border-radius: 2px;
-  transition: transform 0.2s ease;
-}
-
-/* The two bars cross into a close mark while the menu is open. */
-.menuToggle[aria-expanded="true"] span:first-child {
-  transform: translateY(3.5px) rotate(45deg);
-}
-
-.menuToggle[aria-expanded="true"] span:last-child {
-  transform: translateY(-3.5px) rotate(-45deg);
-}
-
-.menuCta {
-  display: none;
-}
-
-/* Same folding menu as the landing page. */
-@media (max-width: 1140px) {
-  .nav {
-    flex-wrap: wrap;
-    gap: 12px;
+@media (max-width: 1280px) {
+  .logo {
+    left: var(--gutter);
+    transform: none;
   }
 
-  .navLinks {
+  :global(html[dir="rtl"]) .logo {
+    left: auto;
+    right: var(--gutter);
+  }
+
+  .sides {
     display: none;
-    order: 3;
-    flex-basis: 100%;
+  }
+
+  .sides.open {
+    position: absolute;
+    inset: 76px 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    height: auto;
+    max-height: calc(100dvh - 76px);
+    overflow-y: auto;
+    background: #fff;
+    box-shadow: 0 30px 40px -20px rgba(59, 7, 16, 0.35);
+  }
+
+  .side {
     flex-direction: column;
     gap: 0;
-    padding: 8px 0 4px;
+    padding: 22px var(--gutter) 26px;
+    background: var(--rose);
   }
 
-  .navLinksOpen {
-    display: flex;
+  .side + .side {
+    justify-content: flex-start;
+    padding-inline-end: var(--gutter);
+    background: var(--wine-red);
+    color: #fff;
   }
 
-  .navLinks a {
-    padding: 16px 2px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.6rem;
-    line-height: 1.1;
-    letter-spacing: -0.025em;
+  .side p {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 15px;
+  }
+
+  .side a {
+    padding: 9px 0;
+    border: 0;
+    font: 600 1.45rem/1.2 var(--font-display), sans-serif;
+    letter-spacing: -0.03em;
     white-space: normal;
   }
 
-  .navLinks a:hover,
-  .navLinks .navActive {
-    border-bottom-color: rgba(255, 255, 255, 0.16);
-    color: #fcc7c3;
+  .side + .side a {
+    color: #fff;
   }
 
-  .headerMenuOpen .nav {
-    border-radius: 28px;
-    padding-right: 14px;
-    background: #160f0f;
-    border-color: #160f0f;
-    backdrop-filter: none;
-    box-shadow: 0 30px 60px -20px rgba(22, 15, 15, 0.55);
+  .side a:hover,
+  .side [aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
   }
 
-  .menuToggle {
+  .download {
+    display: block;
+    grid-column: 1 / -1;
+    margin: 16px var(--gutter);
+    min-height: 54px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font: 600 1rem/1.2 var(--font-body), sans-serif;
+    cursor: pointer;
+  }
+
+  .toggle {
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ink);
+    cursor: pointer;
+  }
+
+  .toggle span {
+    width: 17px;
+    height: 2px;
+    background: #fff;
+    transition: transform 0.2s ease;
+  }
+
+  .toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+
+  .toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-4px) rotate(-45deg);
   }
 }
 
-@media (max-width: 640px) {
-  .navCta {
-    display: none;
-  }
-
-  .nav {
-    padding: 8px 8px 8px 18px;
-  }
-
-  .navLogo {
-    height: 24px;
-  }
-
-  .menuCta {
-    display: block;
-    margin-top: 20px;
-    padding: 18px;
-    border: none;
-    border-radius: 16px;
-    background: #ffffff;
-    color: #160f0f;
-    font: 700 17px/1 var(--font-body), sans-serif;
-    cursor: pointer;
+@media (max-width: 560px) {
+  .sides.open {
+    grid-template-columns: 1fr;
   }
 }

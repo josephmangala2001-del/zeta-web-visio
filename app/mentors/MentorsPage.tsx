@@ -220,12 +220,12 @@ export default function MentorsPage({ filiere, coaches, initialLang }: { filiere
   return (
     <div className={styles.page}>
       {/* ─── NAVBAR ─── */}
-      <SiteNav lang={lang} onLangChange={setLang} active="find" onDownload={() => setPending({ kind: "download" })} />
+      <SiteNav lang={lang} onLangChange={setLang} onDownload={() => setPending({ kind: "download" })} />
 
       <main className={styles.content}>
         {/* ─── TITLE ─── */}
         <section className={styles.hero}>
-          <Link href={`/${langQuery}#filieres`} className={styles.back}>
+          <Link href={`/application${langQuery}#filieres`} className={styles.back}>
             <ZArrow className={styles.backArrow} />
             {u.back}
           </Link>

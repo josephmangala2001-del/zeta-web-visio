@@ -69,7 +69,7 @@ export default function BecomeMentorPage({ showcase, initialLang }: { showcase: 
 
   return (
     <div className={styles.page}>
-      <SiteNav lang={lang} onLangChange={setLang} active="become" onDownload={() => setModal("download")} />
+      <SiteNav lang={lang} onLangChange={setLang} onDownload={() => setModal("download")} />
 
       <main>
         {/* ─── HERO ─── */}
