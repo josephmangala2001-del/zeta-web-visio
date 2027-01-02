@@ -6,14 +6,14 @@ import styles from "./crowd.module.css";
 import { poleIds, profileIds, type PoleId, type ProfileId, type TalentCopy } from "../../app/locales/talent";
 
 const looks: Record<ProfileId, Look> = {
-  front: { top: "#fb323a", skin: "#f0a79a", hair: 5, tint: "#8f2a1c" },
-  sales: { top: "#fccfcc", skin: "#8e3f38", hair: 1, tint: "#c9152a" },
-  middle: { top: "#ff9796", skin: "#ffd9d2", hair: 0, tint: "#b8604a" },
-  back: { top: "#fff", skin: "#d98577", hair: 2, tint: "#8f0d1c" },
-  ba: { top: "#fb6b6c", skin: "#6a2523", hair: 3, tint: "#a8432f" },
-  dev: { top: "#fccfcc", skin: "#ffc4ba", hair: 4 },
-  support: { top: "#fb323a", skin: "#ffd9d2", hair: 1, tint: "#8f2a1c" },
-  conseil: { top: "#fff", skin: "#8e3f38", hair: 0, tint: "#d98577" },
+  front: { top: "#fb323a", skin: "#f0a79a", hair: 5 },
+  sales: { top: "#8f0d1c", skin: "#8e3f38", hair: 1 },
+  middle: { top: "#c9152a", skin: "#ffd9d2", hair: 0, tint: "#8f2a1c" },
+  back: { top: "#3b0710", skin: "#d98577", hair: 2 },
+  ba: { top: "#fb323a", skin: "#6a2523", hair: 3 },
+  dev: { top: "#fdd9d6", skin: "#ffc4ba", hair: 4 },
+  support: { top: "#5d0a16", skin: "#ffd9d2", hair: 1, tint: "#8f2a1c" },
+  conseil: { top: "#fccfcc", skin: "#8e3f38", hair: 0 },
 };
 
 /* Every figure is a kind of profile. Picking an area makes the people it hires step forward. */

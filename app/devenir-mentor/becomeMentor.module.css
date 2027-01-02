@@ -9,7 +9,7 @@
   --red-text: #c9152a;
   --verified: #1d9bf0;
   --white: #ffffff;
-  --brand-gradient: #fccfcc;
+  --brand-gradient: var(--brand);
 
   --radius-lg: 28px;
   --radius-md: 18px;

@@ -8,7 +8,7 @@
   --red: #f9403d;
   --red-text: #c9152a;
   --white: #ffffff;
-  --brand-gradient: #fccfcc;
+  --brand-gradient: var(--brand);
   --radius-lg: 28px;
   --radius-md: 18px;
   --gutter: clamp(16px, 4vw, 48px);

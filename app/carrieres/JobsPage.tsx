@@ -16,7 +16,7 @@ export default function JobsPage({ initialLang }: { initialLang: Lang }) {
 
   return (
     <SiteShell lang={lang} onLangChange={setLang}>
-      <section className={`${styles.hero} ${styles.rose}`}>
+      <section className={`${styles.hero} ${styles.red}`}>
         <div className={`${styles.wrap} ${styles.heroGrid}`}>
           <div className={styles.heroText}>
           <h1>{j.title}</h1>
@@ -39,12 +39,12 @@ export default function JobsPage({ initialLang }: { initialLang: Lang }) {
         </dl>
       </section>
 
-      <section className={styles.wine}>
+      <section className={styles.rose}>
         <div className={`${styles.wrap} ${styles.two}`}>
           <h2>{j.offersTitle}</h2>
           <div>
             <p className={styles.big}>{j.offersEmpty}</p>
-            <Link href={contact} className={styles.buttonLight}>{j.cta}</Link>
+            <Link href={contact} className={styles.button}>{j.cta}</Link>
           </div>
         </div>
       </section>
@@ -69,7 +69,7 @@ export default function JobsPage({ initialLang }: { initialLang: Lang }) {
         </div>
       </section>
 
-      <section className={`${styles.rose} ${styles.close}`}>
+      <section className={`${styles.red} ${styles.close}`}>
         <div className={styles.wrap}>
           <h2>{j.talkTitle}</h2>
           <p>{j.talkText}</p>

@@ -11,7 +11,7 @@
   --red-text: #c9152a;
   --white: #ffffff;
   --live: #12a150;
-  --brand-gradient: #fccfcc;
+  --brand-gradient: var(--brand);
 
   --radius-lg: 28px;
   --radius-md: 18px;

@@ -59,26 +59,19 @@
 }
 
 .red {
-  background: var(--wine-red);
-  color: #fff;
+  background: var(--brand);
 }
 
 .rose {
   background: var(--rose);
 }
 
-.wine {
-  background: var(--ink);
-  color: #fff;
-}
-
-.red :focus-visible,
-.wine :focus-visible {
-  outline-color: #fff;
+.blush {
+  background: var(--blush);
 }
 
 .rose,
-.wine,
+.blush,
 .block,
 .close {
   padding-block: clamp(64px, 8vw, 112px);
@@ -144,8 +137,8 @@
 }
 
 .method li:last-child::before {
-  background: var(--red-text);
-  color: #fff;
+  background: var(--brand-red);
+  color: var(--ink);
 }
 
 .method h3 {

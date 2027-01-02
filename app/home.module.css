@@ -45,7 +45,7 @@
 
 .room {
   padding-top: 20px;
-  background: linear-gradient(90deg, var(--rose) 50%, var(--wine-red) 50%);
+  background: linear-gradient(100deg, #fcc6c1 0%, #fc9b95 34%, #fc7571 56%, #fa4242 100%);
 }
 
 .table {
@@ -126,12 +126,7 @@
 
 .cabinet {
   padding-block: clamp(72px, 9vw, 128px);
-  background: var(--ink);
-  color: #fff;
-}
-
-.cabinet :focus-visible {
-  outline-color: #fff;
+  background: var(--brand);
 }
 
 .cabinetHead {
@@ -148,7 +143,6 @@
 
 .cabinetHead p {
   font-size: 1.1rem;
-  color: #f5dad8;
 }
 
 /* ─── FOUR SEATS ─── */
@@ -174,10 +168,9 @@
   text-decoration: none;
 }
 
-/* Same colours as the room: the app on rose, the headhunting firm on red. */
+/* Same colours as the room: the app on blush, the headhunting firm on the gradient. */
 .where li:nth-child(n + 3) a {
-  background: var(--wine-red);
-  color: #fff;
+  background: var(--brand);
 }
 
 .where strong {
@@ -198,7 +191,7 @@
   text-underline-offset: 6px;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1240px) {
   .place {
     grid-template-columns: 1fr;
     align-content: start;

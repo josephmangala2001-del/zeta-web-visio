@@ -21,7 +21,7 @@
   width: 114px;
   height: 35px;
   transform: translateX(-50%);
-  background: var(--wine-red);
+  background: var(--brand-red);
   mask: url("/zeeta-wordmark-white.png") center / contain no-repeat;
 }
 
@@ -61,7 +61,7 @@
 
 .side a:hover,
 .side [aria-current] {
-  border-color: var(--wine-red);
+  border-color: var(--brand-red);
 }
 
 .actions {
@@ -96,7 +96,7 @@
     height: auto;
     max-height: calc(100dvh - 76px);
     overflow-y: auto;
-    background: #fff;
+    background: var(--brand);
     box-shadow: 0 30px 40px -20px rgba(59, 7, 16, 0.35);
   }
 
@@ -104,14 +104,11 @@
     flex-direction: column;
     gap: 0;
     padding: 22px var(--gutter) 26px;
-    background: var(--rose);
   }
 
   .side + .side {
     justify-content: flex-start;
     padding-inline-end: var(--gutter);
-    background: var(--wine-red);
-    color: #fff;
   }
 
   .side p {
@@ -126,10 +123,6 @@
     font: 600 1.45rem/1.2 var(--font-display), sans-serif;
     letter-spacing: -0.03em;
     white-space: normal;
-  }
-
-  .side + .side a {
-    color: #fff;
   }
 
   .side a:hover,

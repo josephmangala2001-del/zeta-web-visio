@@ -28,7 +28,7 @@ export default function RecruitPage({ initialLang }: { initialLang: Lang }) {
         </div>
       </section>
 
-      <section className={styles.wine}>
+      <section className={styles.blush}>
         <div className={styles.wrap}>
           <Crowd c={c} detailed />
         </div>

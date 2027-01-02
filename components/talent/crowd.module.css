@@ -1,4 +1,4 @@
-/* Always drawn on the dark wine ground. */
+/* Drawn on the brand gradient (home) and on blush (talent acquisition). */
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -8,23 +8,23 @@
 .filters button {
   min-height: 46px;
   padding: 10px 20px;
-  border: 1.5px solid rgba(252, 207, 204, 0.45);
+  border: 1.5px solid var(--ink);
   border-radius: 999px;
   background: transparent;
-  color: #fff;
+  color: var(--ink);
   font: 500 16px/1.2 var(--font-body), sans-serif;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
 .filters button:hover {
-  border-color: #fff;
+  background: rgba(255, 255, 255, 0.4);
 }
 
 .filters [aria-pressed="true"] {
-  background: #fff;
-  border-color: #fff;
-  color: var(--ink);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
 }
 
 .crowd {
@@ -53,7 +53,7 @@
 .crowd span {
   flex: 1;
   padding: 14px 6px 0;
-  border-top: 2px solid #fccfcc;
+  border-top: 2px solid var(--ink);
   font-weight: 600;
   font-size: 15px;
   line-height: 1.25;
@@ -66,7 +66,6 @@
 }
 
 .out span {
-  color: #b98d8d;
   font-weight: 400;
 }
 
@@ -90,7 +89,6 @@
 
 .columns h3 {
   font: 600 1.35rem/1.2 var(--font-display), sans-serif;
-  color: #ff9796;
 }
 
 .columns dl {
@@ -105,10 +103,6 @@
 
 .columns dt {
   font-weight: 600;
-}
-
-.columns dd {
-  color: #f0cfcd;
 }
 
 @media (max-width: 760px) {

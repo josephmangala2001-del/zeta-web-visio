@@ -4,8 +4,10 @@
 :root {
   --font-display: var(--font-geologica);
   --font-body: var(--font-geologica);
-  --rose: #fccfcc;
-  --wine-red: #c9152a;
+  --rose: #fdd9d6;
+  /* Sampled from the Zeeta logo: blush to red, along the diagonal. */
+  --brand-red: #fa4242;
+  --brand: linear-gradient(135deg, #fcc6c1 0%, #fc9b95 30%, #fc7571 54%, #fa4242 100%);
 }
 
 @theme inline {

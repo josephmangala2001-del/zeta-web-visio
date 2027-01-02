@@ -20,8 +20,8 @@ export function TeamScene() {
 export function CareerScene() {
   return (
     <svg viewBox="0 0 560 430" aria-hidden="true">
-      <rect x={20} y={270} width={160} height={400} rx={80} fill="#ff9796" />
-      <rect x={200} y={160} width={160} height={500} rx={80} fill="#fb6b6c" />
+      <rect x={20} y={270} width={160} height={400} rx={80} fill="#fdd9d6" />
+      <rect x={200} y={160} width={160} height={500} rx={80} fill="#feeceb" />
       <rect x={380} y={20} width={160} height={640} rx={80} fill="#fff" />
       <g className={styles.arrives}>
         <Person x={460} y={160} scale={1.6} top="#3b0710" skin="#f0a79a" hair={5} tint="#5d0a16" />
